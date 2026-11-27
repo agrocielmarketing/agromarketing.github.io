@@ -196,6 +196,11 @@
     var callOut = function () { if (reduce || !panel.hidden) return; fbtn.classList.remove('call-out'); void fbtn.offsetWidth; fbtn.classList.add('call-out'); };
     setTimeout(callOut, 3000); setInterval(callOut, 30000);
     var seen = false; try { seen = sessionStorage.getItem('agBubble') === '1'; } catch (_) {}
+    var ficha = $('[data-ficha]');
+    if (ficha) {
+      seen = true; /* na página da ficha o balão não aparece: ele cobriria os botões do formulário */
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { fab.classList.toggle('fab-away', es[0].isIntersecting && window.innerWidth < 900); }, { threshold: 0.15 }).observe(ficha);
+    }
     if (!seen) setTimeout(function () { if (panel.hidden) { bubble.classList.add('is-shown'); setTimeout(hideB, 14000); } try { sessionStorage.setItem('agBubble', '1'); } catch (_) {} }, 4500);
   }
 })();

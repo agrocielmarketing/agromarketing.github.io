@@ -1,0 +1,91 @@
+{% from "base.html" import ic with context %}
+{% macro campo(f) %}
+{% set id = 'fx-' ~ f.k %}
+{% set req = ' required' if f.req else '' %}
+{% if f.t == 'radio' %}
+<fieldset class="fx-field fx-radio{{ ' half' if f.half }}" data-k="{{ f.k }}"{% if f.show %} data-show="{{ f.show }}" hidden{% endif %}{% if f.must %} data-must="{{ f.must }}" data-must-msg="{{ f.must_msg }}"{% endif %}{% if f.req %} data-req{% endif %}>
+  <legend>{{ f.label }}{% if not f.req %} <small>(opcional)</small>{% endif %}</legend>
+  <div class="fx-opts">{% for v, l in f.opts %}<label><input type="radio" name="{{ f.k }}" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}</div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+{% elif f.t == 'check' %}
+<div class="fx-field fx-check" data-k="{{ f.k }}" data-req>
+  <label><input type="checkbox" name="{{ f.k }}" value="{{ f.value }}"><span>{{ f.label }}</span></label>
+  <p class="fx-err" role="alert"></p>
+</div>
+{% else %}
+<div class="fx-field{{ ' half' if f.half }}" data-k="{{ f.k }}"{% if f.show %} data-show="{{ f.show }}" hidden{% endif %}{% if f.req %} data-req{% endif %}>
+  <label for="{{ id }}">{{ f.label }}{% if not f.req %} <small>(opcional)</small>{% endif %}</label>
+  {% if f.t == 'select' %}
+  <select id="{{ id }}" name="{{ f.k }}"{{ req }}><option value="">Selecione</option>{% for v, l in f.opts %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+  {% elif f.t == 'uf' %}
+  <select id="{{ id }}" name="{{ f.k }}"{% if f.ac %} autocomplete="{{ f.ac }}"{% endif %}{{ req }}><option value="">UF</option>{% for x in ufs %}<option>{{ x }}</option>{% endfor %}</select>
+  {% elif f.t == 'year' %}
+  <select id="{{ id }}" name="{{ f.k }}"{{ req }}><option value="">Ano</option>{% for y in anos %}<option>{{ y }}</option>{% endfor %}</select>
+  {% elif f.t == 'textarea' %}
+  <textarea id="{{ id }}" name="{{ f.k }}" rows="3" maxlength="600" placeholder="{{ f.ph or '' }}"></textarea>
+  {% else %}
+  {% set it = {'cpf': ('text', 'numeric'), 'date': ('text', 'numeric'), 'cep': ('text', 'numeric'), 'money': ('text', 'numeric'), 'tel': ('tel', 'tel'), 'email': ('email', 'email'), 'plate': ('text', 'text')}.get(f.t, ('text', 'text')) %}
+  <div class="fx-inp{{ ' money' if f.t == 'money' }}">{% if f.t == 'money' %}<span aria-hidden="true">R$</span>{% endif %}<input id="{{ id }}" name="{{ f.k }}" type="{{ it[0] }}" inputmode="{{ it[1] }}" data-t="{{ f.t }}"{% if f.ac %} autocomplete="{{ f.ac }}"{% else %} autocomplete="off"{% endif %}{% if f.ph %} placeholder="{{ f.ph }}"{% endif %}{% if f.list %} list="fx-marcas"{% endif %}{% if f.t == 'plate' %} maxlength="8" style="text-transform:uppercase"{% endif %}{{ req }}></div>
+  {% endif %}
+  {% if f.hint %}<small class="fx-hint">{{ f.hint }}</small>{% endif %}
+  <p class="fx-err" role="alert"></p>
+</div>
+{% endif %}
+{% endmacro %}
+
+<section class="sec ficha-sec" id="consulta" aria-labelledby="consulta-tit">
+  <div class="wrap ficha-wrap">
+    <div class="ficha-intro" data-rv>
+      <span class="kicker">Faça sua consulta</span>
+      <h2 id="consulta-tit">{{ ficha.chamada }}</h2>
+      <p>Preencha a ficha aqui mesmo no site. Você recebe um número de protocolo na hora e um consultor da Agrociel entra em contato para dar continuidade.</p>
+      <ul class="ficha-pontos">
+        <li>{{ ic('clock') }}<span><b>Cerca de 3 minutos</b>Tudo em {{ ficha.steps|length + 1 }} etapas curtas.</span></li>
+        <li>{{ ic('shield') }}<span><b>Dados protegidos</b>Envio criptografado. Só a equipe autorizada vê a ficha completa.</span></li>
+        <li>{{ ic('check') }}<span><b>Sem custo</b>A Agrociel não cobra nenhum valor antecipado.</span></li>
+      </ul>
+    </div>
+
+    <div class="ficha-card" data-ficha='{{ ficha.cfg|tojson }}'>
+      <div class="ficha-top">
+        <p class="ficha-etapa"><span data-fx-n>Etapa 1 de {{ ficha.steps|length + 1 }}</span> · <b data-fx-tit>{{ ficha.steps[0].titulo }}</b></p>
+        <div class="ficha-bar" aria-hidden="true"><i data-fx-bar style="width:{{ (100 / (ficha.steps|length + 1))|round(1) }}%"></i></div>
+      </div>
+      <form class="ficha-form" novalidate autocomplete="on">
+        <input type="text" name="site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <datalist id="fx-marcas"></datalist>
+        {% for st in ficha.steps %}
+        <div class="fx-step" data-step="{{ st.n }}" data-titulo="{{ st.titulo }}"{% if not loop.first %} hidden{% endif %}>
+          <div class="fx-grid">{% for f in st.campos %}{{ campo(f) }}{% endfor %}</div>
+        </div>
+        {% endfor %}
+        <div class="fx-step" data-step="{{ ficha.steps|length + 1 }}" data-titulo="Revisar e enviar" hidden>
+          <div class="fx-review" data-fx-review></div>
+          <div class="fx-field fx-check" data-k="aceite" data-req>
+            <label><input type="checkbox" name="aceite" value="1"><span>Li e aceito a <a href="{{ a('politica-de-privacidade.html') }}" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Agrociel a usar estes dados para analisar minha solicitação e entrar em contato comigo.</span></label>
+            <p class="fx-err" role="alert"></p>
+          </div>
+          <div class="fx-field fx-check" data-k="compartilhar" data-req>
+            <label><input type="checkbox" name="compartilhar" value="1"><span>Autorizo o envio desta ficha às {{ 'seguradoras' if ficha.seguro else 'instituições financeiras' }} parceiras, somente para {{ 'cotação' if ficha.seguro else 'análise' }} desta solicitação.</span></label>
+            <p class="fx-err" role="alert"></p>
+          </div>
+        </div>
+        <p class="fx-alert" data-fx-alert role="alert" hidden></p>
+        <div class="fx-nav">
+          <button type="button" class="btn btn-line btn-sm" data-fx-back hidden>Voltar</button>
+          <button type="submit" class="btn btn-navy" data-fx-next>Continuar {{ ic('arrow') }}</button>
+        </div>
+        <p class="fx-safe">{{ ic('shield') }} Seus dados vão direto para a central da Agrociel, sem passar por WhatsApp ou e-mail.</p>
+      </form>
+      <div class="ficha-ok" data-fx-ok hidden tabindex="-1">
+        <span class="ok-ic">{{ ic('check') }}</span>
+        <h3>Recebemos seus dados!</h3>
+        <p>Já verificamos e registramos a sua solicitação. Agora um dos nossos consultores entrará em contato com você pelo WhatsApp informado para dar continuidade.</p>
+        <div class="ok-prot"><small>Seu protocolo</small><b data-fx-prot></b></div>
+        <p class="ok-note">Guarde este número. A Agrociel não pede pagamento antecipado nem senha de banco. Desconfie de quem pedir.</p>
+        <a class="btn btn-line btn-sm" href="{{ u('para-voce/') }}">Ver outros serviços</a>
+      </div>
+    </div>
+  </div>
+</section>

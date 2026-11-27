@@ -1048,9 +1048,9 @@
    "slug": "financiamento-de-imoveis",
    "path": "/servicos/financiamento-de-imoveis",
    "name": "Financiamento de Imóveis",
-   "group": "CRÉDITO COM GARANTIA",
+   "group": "FINANCIAMENTO E REFINANCIAMENTO",
    "area": "Para você",
-   "lead": "Assessoria no encaminhamento de financiamento para aquisição de imóvel residencial ou comercial.",
+   "lead": "Vai comprar casa, apartamento ou terreno? Preencha a ficha e um consultor da Agrociel organiza sua proposta de financiamento com as instituições parceiras.",
    "image": "assets/servicos/financiamento-de-imoveis.webp",
    "audience": "Pessoas e empresas que desejam avaliar capacidade de financiamento e documentação para aquisição de imóvel.",
    "panel_title": "Informação clara em cada etapa",
@@ -1069,20 +1069,20 @@
    ],
    "steps": [
     {
-     "t": "Contato",
-     "p": "Você chama a Agrociel e informa o serviço de interesse."
+     "t": "Ficha online",
+     "p": "Você preenche a ficha nesta página e recebe o número de protocolo na hora."
     },
     {
-     "t": "Triagem",
-     "p": "A equipe entende o caso e orienta as informações iniciais."
+     "t": "Conferência",
+     "p": "A central confere os dados e um consultor fala com você pelo WhatsApp."
     },
     {
      "t": "Análise",
-     "p": "Documentos, condições e viabilidade são avaliados conforme o serviço."
+     "p": "As instituições parceiras avaliam o crédito, a renda, o imóvel e o uso do FGTS."
     },
     {
-     "t": "Próximo passo",
-     "p": "Você recebe orientação e acompanhamento dentro do escopo informado."
+     "t": "Resposta",
+     "p": "Você recebe as condições com clareza e decide se quer seguir, sem compromisso."
     }
    ],
    "faq": [
@@ -1095,8 +1095,16 @@
      "a": "A instituição pode exigir avaliação e documentação específica antes da contratação."
     },
     {
-     "q": "Como pedir uma análise inicial?",
-     "a": "Clique no botão de WhatsApp. A mensagem já identifica este serviço, e a equipe orientará o que é seguro enviar no primeiro contato."
+     "q": "Como pedir uma análise?",
+     "a": "Preencha a ficha nesta página. Você recebe o protocolo na hora e um consultor entra em contato para dar continuidade."
+    },
+    {
+     "q": "Tenho que pagar alguma coisa para fazer a consulta?",
+     "a": "Não. A consulta é gratuita e a Agrociel não cobra nenhum valor antecipado. Desconfie de quem pedir depósito para liberar crédito."
+    },
+    {
+     "q": "Meus dados ficam seguros?",
+     "a": "Sim. A ficha vai criptografada direto para a central da Agrociel, sem passar por WhatsApp ou e-mail, e só a equipe autorizada vê os dados completos."
     }
    ],
    "notice_title": "Informação importante",
@@ -1108,7 +1116,10 @@
     "context": "financeiro",
     "mode": "financeiro",
     "service": "Financiamento de Imóveis"
-   }
+   },
+   "seo_title": "Financiamento de Imóveis e Casa Própria | Agrociel",
+   "description": "Financiamento de casa, apartamento e terreno, com ou sem FGTS. Ficha online, protocolo na hora e consultor da Agrociel. Atendimento em todo o Brasil.",
+   "chamada": "Simule o financiamento do seu imóvel"
   },
   {
    "slug": "georreferenciamento-rural",
@@ -1695,6 +1706,344 @@
     "mode": "agro",
     "service": "Serviços Administrativos Rurais"
    }
+  },
+  {
+   "slug": "financiamento-de-veiculos",
+   "name": "Financiamento de Veículos",
+   "group": "FINANCIAMENTO E REFINANCIAMENTO",
+   "seo_title": "Financiamento de Veículos de Particular | Agrociel",
+   "lead": "Vai comprar carro ou moto direto de outra pessoa? Preencha a ficha e um consultor da Agrociel leva sua proposta para análise das instituições parceiras.",
+   "description": "Financiamento de carro e moto comprados de particular. Preencha a ficha online, receba o protocolo na hora e fale com um consultor. Atendimento em todo o Brasil.",
+   "image": "assets/servicos/credito-com-garantia-de-veiculo.webp",
+   "audience": "Quem vai comprar carro, moto ou utilitário direto de outra pessoa (particular) e precisa financiar parte do valor. Esta modalidade não atende compras em garagens, revendas ou concessionárias.",
+   "panel_title": "Sua proposta organizada antes de chegar à instituição",
+   "panel_text": "Com a ficha completa, a equipe confere os dados, simula as possibilidades com as instituições parceiras e explica as condições antes de qualquer assinatura.",
+   "benefits": [
+    "Consulta sem sair de casa",
+    "Simulação com instituições parceiras",
+    "Acompanhamento da proposta até a resposta"
+   ],
+   "docs_note": "A lista exata é confirmada pelo consultor.",
+   "docs": [
+    "Documento oficial com foto e CPF",
+    "Comprovante de residência atualizado",
+    "Comprovante de renda",
+    "Documento do veículo (CRLV) e dados do vendedor"
+   ],
+   "steps": [
+    {
+     "t": "Ficha online",
+     "p": "Você preenche a ficha nesta página e recebe o número de protocolo na hora."
+    },
+    {
+     "t": "Conferência",
+     "p": "A central confere os dados e um consultor fala com você pelo WhatsApp."
+    },
+    {
+     "t": "Análise",
+     "p": "As instituições parceiras avaliam o crédito, o veículo e o valor de entrada."
+    },
+    {
+     "t": "Resposta",
+     "p": "Você recebe as condições com clareza e decide se quer seguir, sem compromisso."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Posso financiar um carro comprado em garagem ou concessionária?",
+     "a": "Não. Esta modalidade é só para compra direto de particular, de pessoa para pessoa."
+    },
+    {
+     "q": "Preencher a ficha garante o financiamento?",
+     "a": "Não. Aprovação, taxa e prazo dependem da análise de crédito e das regras da instituição financeira."
+    },
+    {
+     "q": "Tenho que pagar alguma coisa para fazer a consulta?",
+     "a": "Não. A consulta é gratuita e a Agrociel não cobra nenhum valor antecipado. Desconfie de quem pedir depósito para liberar crédito."
+    },
+    {
+     "q": "Meus dados ficam seguros?",
+     "a": "Sim. A ficha vai criptografada direto para a central da Agrociel, sem passar por WhatsApp ou e-mail, e só a equipe autorizada vê os dados completos."
+    }
+   ],
+   "notice_title": "Informação importante",
+   "notice": "Valor de entrada, taxa, prazo e aprovação dependem do perfil do cliente, do veículo e da política da instituição financeira.",
+   "chamada": "Simule o financiamento do seu veículo",
+   "path": "/servicos/financiamento-de-veiculos",
+   "area": "Para você",
+   "consult_mode": "financeiro"
+  },
+  {
+   "slug": "refinanciamento-de-veiculos",
+   "name": "Refinanciamento de Veículos",
+   "group": "FINANCIAMENTO E REFINANCIAMENTO",
+   "seo_title": "Refinanciamento de Veículos e Crédito com Garantia | Agrociel",
+   "lead": "Use seu carro ou moto para conseguir crédito, esteja ele quitado ou ainda financiado. Preencha a ficha e um consultor da Agrociel dá continuidade.",
+   "description": "Refinanciamento de carro e moto, quitados ou financiados, com o veículo no seu nome. Ficha online, protocolo na hora e consultor da Agrociel. Todo o Brasil.",
+   "image": "assets/servicos/credito-com-garantia-de-veiculo.webp",
+   "audience": "Quem tem carro, moto ou utilitário no próprio nome e quer crédito usando o veículo como garantia: veículo quitado (crédito com garantia) ou ainda financiado (refinanciamento).",
+   "panel_title": "Dois caminhos, conforme a situação do seu veículo",
+   "panel_text": "Se o veículo está quitado, a consulta é de crédito com garantia de veículo. Se ainda está financiado, a consulta é de refinanciamento. Nos dois casos o veículo precisa estar no seu nome e continua com você.",
+   "benefits": [
+    "Você continua usando o veículo",
+    "Prazos maiores que os do crédito pessoal",
+    "Consulta online e gratuita"
+   ],
+   "docs_note": "A lista exata é confirmada pelo consultor.",
+   "docs": [
+    "Documento oficial com foto e CPF",
+    "Documento do veículo (CRLV) no seu nome",
+    "Comprovantes de residência e de renda",
+    "Extrato do financiamento atual, se ainda estiver pagando"
+   ],
+   "steps": [
+    {
+     "t": "Ficha online",
+     "p": "Você preenche a ficha nesta página e recebe o número de protocolo na hora."
+    },
+    {
+     "t": "Conferência",
+     "p": "A central confere os dados e um consultor fala com você pelo WhatsApp."
+    },
+    {
+     "t": "Análise",
+     "p": "As instituições parceiras avaliam o crédito, o valor do veículo e, se houver, o saldo do financiamento."
+    },
+    {
+     "t": "Resposta",
+     "p": "Você recebe as condições com clareza e decide se quer seguir, sem compromisso."
+    }
+   ],
+   "faq": [
+    {
+     "q": "O veículo precisa estar no meu nome?",
+     "a": "Sim. Nas duas modalidades o veículo precisa estar registrado no nome de quem pede o crédito."
+    },
+    {
+     "q": "Meu carro ainda está financiado. Posso pedir?",
+     "a": "Pode. Nesse caso a consulta é de refinanciamento, e a instituição avalia quanto ainda falta pagar."
+    },
+    {
+     "q": "Fico sem o carro?",
+     "a": "Não. O veículo continua com você. Ele fica como garantia até o fim do contrato."
+    },
+    {
+     "q": "Tenho que pagar alguma coisa para fazer a consulta?",
+     "a": "Não. A consulta é gratuita e a Agrociel não cobra nenhum valor antecipado. Desconfie de quem pedir depósito para liberar crédito."
+    },
+    {
+     "q": "Meus dados ficam seguros?",
+     "a": "Sim. A ficha vai criptografada direto para a central da Agrociel, sem passar por WhatsApp ou e-mail, e só a equipe autorizada vê os dados completos."
+    }
+   ],
+   "notice_title": "Informação importante",
+   "notice": "Valor liberado, taxa, prazo e aprovação dependem do perfil do cliente, do valor do veículo e da política da instituição financeira.",
+   "chamada": "Consulte crédito com o seu veículo",
+   "path": "/servicos/refinanciamento-de-veiculos",
+   "area": "Para você",
+   "consult_mode": "financeiro"
+  },
+  {
+   "slug": "refinanciamento-de-imoveis",
+   "name": "Refinanciamento de Imóveis",
+   "group": "FINANCIAMENTO E REFINANCIAMENTO",
+   "seo_title": "Refinanciamento de Imóvel e de Casa | Agrociel",
+   "lead": "Tem casa, apartamento ou terreno no seu nome? Use o imóvel como garantia para conseguir crédito com prazo longo. Preencha a ficha e um consultor da Agrociel entra em contato.",
+   "description": "Refinanciamento de casa e imóvel no seu nome (home equity): crédito com prazo longo. Ficha online, protocolo na hora e consultor da Agrociel. Todo o Brasil.",
+   "image": "assets/servicos/credito-com-garantia-de-imovel.webp",
+   "audience": "Proprietários de imóvel registrado em cartório no próprio nome, quitado ou ainda financiado, que querem crédito para quitar dívidas, investir ou reformar.",
+   "panel_title": "Crédito maior, prazo longo, imóvel no seu nome",
+   "panel_text": "Também chamado de home equity: o imóvel fica como garantia e você continua morando ou usando o imóvel normalmente. A equipe confere a documentação e leva a proposta às instituições parceiras.",
+   "benefits": [
+    "Prazos longos e parcelas menores",
+    "Você continua no imóvel",
+    "Pode ajudar a trocar dívidas mais caras"
+   ],
+   "docs_note": "A lista exata é confirmada pelo consultor.",
+   "docs": [
+    "Documento oficial com foto e CPF",
+    "Matrícula atualizada do imóvel",
+    "Carnê do IPTU ou ITR",
+    "Comprovantes de renda e de estado civil"
+   ],
+   "steps": [
+    {
+     "t": "Ficha online",
+     "p": "Você preenche a ficha nesta página e recebe o número de protocolo na hora."
+    },
+    {
+     "t": "Conferência",
+     "p": "A central confere os dados e um consultor fala com você pelo WhatsApp."
+    },
+    {
+     "t": "Análise",
+     "p": "As instituições parceiras avaliam o crédito, a documentação e o valor do imóvel."
+    },
+    {
+     "t": "Resposta",
+     "p": "Você recebe as condições com clareza e decide se quer seguir, sem compromisso."
+    }
+   ],
+   "faq": [
+    {
+     "q": "O imóvel precisa ter escritura e matrícula?",
+     "a": "Sim. As instituições exigem imóvel regularizado e registrado em cartório no nome de quem pede o crédito."
+    },
+    {
+     "q": "Meu imóvel ainda está financiado. Posso pedir?",
+     "a": "Em alguns casos, sim. A instituição avalia quanto ainda falta pagar antes de responder."
+    },
+    {
+     "q": "O imóvel passa por avaliação?",
+     "a": "Sim. A instituição parceira faz a avaliação do imóvel antes de aprovar a proposta."
+    },
+    {
+     "q": "Tenho que pagar alguma coisa para fazer a consulta?",
+     "a": "Não. A consulta é gratuita e a Agrociel não cobra nenhum valor antecipado. Desconfie de quem pedir depósito para liberar crédito."
+    },
+    {
+     "q": "Meus dados ficam seguros?",
+     "a": "Sim. A ficha vai criptografada direto para a central da Agrociel, sem passar por WhatsApp ou e-mail, e só a equipe autorizada vê os dados completos."
+    }
+   ],
+   "notice_title": "Informação importante",
+   "notice": "Valor liberado, taxa, prazo e aprovação dependem do perfil do cliente, da avaliação do imóvel e da política da instituição financeira.",
+   "chamada": "Consulte crédito com o seu imóvel",
+   "path": "/servicos/refinanciamento-de-imoveis",
+   "area": "Para você",
+   "consult_mode": "financeiro"
+  },
+  {
+   "slug": "seguro-de-carro",
+   "name": "Seguro de Carro",
+   "group": "PROTEÇÃO E PLANEJAMENTO",
+   "seo_title": "Seguro de Carro | Cotação online | Agrociel",
+   "lead": "Peça a cotação do seguro do seu carro pelo site. Preencha a ficha e um consultor da Agrociel compara as opções das seguradoras parceiras para você.",
+   "description": "Cotação de seguro de carro online: preencha a ficha, receba o protocolo e um consultor da Agrociel compara seguradoras parceiras para você. Todo o Brasil.",
+   "image": "assets/servicos/seguro-de-carro-e-moto.webp",
+   "audience": "Donos de carro, caminhonete ou utilitário que querem contratar ou renovar o seguro, para uso particular, trabalho ou aplicativo.",
+   "panel_title": "Cotação feita com as informações certas",
+   "panel_text": "O preço do seguro depende de quem dirige, de como o carro é usado e de onde ele fica guardado. Com a ficha completa, a cotação já sai mais próxima do valor real.",
+   "benefits": [
+    "Comparação entre seguradoras parceiras",
+    "Orientação sobre coberturas e franquia",
+    "Ajuda também na renovação"
+   ],
+   "docs_note": "",
+   "docs": [
+    "CPF e CNH do principal condutor",
+    "Dados do carro (CRLV ou nota fiscal)",
+    "CEP de onde o carro fica à noite",
+    "Apólice atual, se for renovação"
+   ],
+   "steps": [
+    {
+     "t": "Ficha online",
+     "p": "Você preenche a ficha nesta página e recebe o número de protocolo na hora."
+    },
+    {
+     "t": "Conferência",
+     "p": "A central confere os dados e um consultor fala com você pelo WhatsApp."
+    },
+    {
+     "t": "Análise",
+     "p": "As seguradoras parceiras calculam o preço conforme o perfil e o carro."
+    },
+    {
+     "t": "Resposta",
+     "p": "Você recebe as condições com clareza e decide se quer seguir, sem compromisso."
+    }
+   ],
+   "faq": [
+    {
+     "q": "A cotação tem custo?",
+     "a": "Não. A cotação é gratuita e sem compromisso."
+    },
+    {
+     "q": "O valor da cotação é o valor final?",
+     "a": "A cotação é uma estimativa. O valor final depende da aceitação da seguradora e, em alguns casos, de vistoria."
+    },
+    {
+     "q": "Uso o carro para aplicativo. Posso fazer a cotação?",
+     "a": "Pode. Informe o uso na ficha, porque isso muda as coberturas e o preço."
+    },
+    {
+     "q": "Meus dados ficam seguros?",
+     "a": "Sim. A ficha vai criptografada direto para a central da Agrociel, sem passar por WhatsApp ou e-mail, e só a equipe autorizada vê os dados completos."
+    }
+   ],
+   "notice_title": "Informação importante",
+   "notice": "Preço, coberturas e franquia dependem da seguradora, do perfil do condutor e do veículo. A contratação só acontece depois da sua confirmação.",
+   "chamada": "Cote o seguro do seu carro",
+   "path": "/servicos/seguro-de-carro",
+   "area": "Para você",
+   "consult_mode": "financeiro"
+  },
+  {
+   "slug": "seguro-de-moto",
+   "name": "Seguro de Moto",
+   "group": "PROTEÇÃO E PLANEJAMENTO",
+   "seo_title": "Seguro de Moto | Cotação online | Agrociel",
+   "lead": "Peça a cotação do seguro da sua moto pelo site. Preencha a ficha e um consultor da Agrociel compara as opções das seguradoras parceiras para você.",
+   "description": "Cotação de seguro de moto online, inclusive para trabalho e entregas. Ficha no site, protocolo na hora e consultor da Agrociel. Todo o Brasil.",
+   "image": "assets/servicos/seguro-de-carro-e-moto.webp",
+   "audience": "Donos de moto que querem contratar ou renovar o seguro, para uso particular, trabalho, entregas ou mototáxi.",
+   "panel_title": "Proteção para quem depende da moto",
+   "panel_text": "Para muita gente a moto é a ferramenta de trabalho. A ficha reúne as informações que as seguradoras pedem para que a cotação venha certa desde o início.",
+   "benefits": [
+    "Comparação entre seguradoras parceiras",
+    "Opções para quem trabalha com a moto",
+    "Orientação sobre coberturas e franquia"
+   ],
+   "docs_note": "",
+   "docs": [
+    "CPF e CNH do principal piloto",
+    "Dados da moto (CRLV ou nota fiscal)",
+    "CEP de onde a moto fica à noite",
+    "Apólice atual, se for renovação"
+   ],
+   "steps": [
+    {
+     "t": "Ficha online",
+     "p": "Você preenche a ficha nesta página e recebe o número de protocolo na hora."
+    },
+    {
+     "t": "Conferência",
+     "p": "A central confere os dados e um consultor fala com você pelo WhatsApp."
+    },
+    {
+     "t": "Análise",
+     "p": "As seguradoras parceiras calculam o preço conforme o perfil e a moto."
+    },
+    {
+     "t": "Resposta",
+     "p": "Você recebe as condições com clareza e decide se quer seguir, sem compromisso."
+    }
+   ],
+   "faq": [
+    {
+     "q": "A cotação tem custo?",
+     "a": "Não. A cotação é gratuita e sem compromisso."
+    },
+    {
+     "q": "Faço entregas com a moto. Posso fazer a cotação?",
+     "a": "Pode. Informe o uso na ficha, porque isso muda as coberturas e o preço."
+    },
+    {
+     "q": "O valor da cotação é o valor final?",
+     "a": "A cotação é uma estimativa. O valor final depende da aceitação da seguradora e, em alguns casos, de vistoria."
+    },
+    {
+     "q": "Meus dados ficam seguros?",
+     "a": "Sim. A ficha vai criptografada direto para a central da Agrociel, sem passar por WhatsApp ou e-mail, e só a equipe autorizada vê os dados completos."
+    }
+   ],
+   "notice_title": "Informação importante",
+   "notice": "Preço, coberturas e franquia dependem da seguradora, do perfil do piloto e da moto. A contratação só acontece depois da sua confirmação.",
+   "chamada": "Cote o seguro da sua moto",
+   "path": "/servicos/seguro-de-moto",
+   "area": "Para você",
+   "consult_mode": "financeiro"
   }
  ],
  "categories": {
@@ -1765,10 +2114,28 @@
        "text": "Análise de contrato existente para verificar possibilidades de transferência ou renegociação conforme oferta disponível."
       },
       {
+       "slug": "financiamento-de-veiculos",
+       "tag": "Financiamento e refinanciamento",
+       "title": "Financiamento de Veículos",
+       "text": "Financiamento de carro e moto comprados direto de particular, com ficha online e acompanhamento."
+      },
+      {
+       "slug": "refinanciamento-de-veiculos",
+       "tag": "Financiamento e refinanciamento",
+       "title": "Refinanciamento de Veículos",
+       "text": "Crédito usando o carro ou a moto no seu nome, quitado ou ainda financiado."
+      },
+      {
        "slug": "financiamento-de-imoveis",
-       "tag": "Crédito com garantia",
+       "tag": "Financiamento e refinanciamento",
        "title": "Financiamento de Imóveis",
        "text": "Assessoria no encaminhamento de financiamento para aquisição de imóvel residencial ou comercial."
+      },
+      {
+       "slug": "refinanciamento-de-imoveis",
+       "tag": "Financiamento e refinanciamento",
+       "title": "Refinanciamento de Imóveis",
+       "text": "Crédito com o imóvel no seu nome como garantia, com prazo longo e parcelas menores."
       },
       {
        "slug": "credito-com-garantia-de-imovel",
@@ -1811,6 +2178,18 @@
        "tag": "Proteção e planejamento",
        "title": "Seguro de Carro e Moto",
        "text": "Cotação de proteção veicular securitária conforme perfil, veículo e coberturas oferecidas pelas seguradoras parceiras."
+      },
+      {
+       "slug": "seguro-de-carro",
+       "tag": "Proteção e planejamento",
+       "title": "Seguro de Carro",
+       "text": "Cotação de seguro de carro com seguradoras parceiras, pela ficha online."
+      },
+      {
+       "slug": "seguro-de-moto",
+       "tag": "Proteção e planejamento",
+       "title": "Seguro de Moto",
+       "text": "Cotação de seguro de moto, inclusive para trabalho e entregas, pela ficha online."
       },
       {
        "slug": "consorcios",

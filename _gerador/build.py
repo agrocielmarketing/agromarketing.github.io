@@ -1,13 +1,16 @@
-"""Gera o site estático da Agrociel (home, categorias, 26 páginas de serviço, sitemap, robots, llms.txt).
+"""Gera o site estático da Agrociel (home, categorias, páginas de serviço, sitemap, robots, llms.txt).
 Uso:  python3 _gerador/build.py            -> versão oficial (endereços limpos)
       python3 _gerador/build.py --previa   -> versão de prévia (links com index.html, para visualizar no githack)
 """
 import json, os, sys, re, datetime, html
 from jinja2 import Environment, FileSystemLoader
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import formularios as FX
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 PREVIA = "--previa" in sys.argv
 SITE = "https://www.agrociel.com.br/"
+FICHA_URL = "https://cielchat.onrender.com/api/site/solicitacao"
 HOJE = datetime.date.today().isoformat()
 data = json.load(open(os.path.join(HERE, "conteudo-extraido.json"), encoding="utf-8"))
 TOPO = json.load(open(os.path.join(HERE, "topo.json"), encoding="utf-8"))
@@ -41,6 +44,12 @@ CHAVES = {
     "antecipacao-saque-aniversario-fgts": "fgts saque aniversario",
     "emprestimo-na-conta-de-luz": "conta de luz energia",
     "seguro-de-carro-e-moto": "seguro auto moto veiculo",
+    "financiamento-de-veiculos": "financiar carro moto particular comprar veiculo simular simulacao financiamento de carro",
+    "refinanciamento-de-veiculos": "refinanciar carro moto garantia veiculo quitado financiado egv car equity emprestimo com garantia",
+    "financiamento-de-imoveis": "casa propria apartamento terreno financiar casa fgts simular",
+    "refinanciamento-de-imoveis": "refinanciar casa home equity emprestimo com garantia de imovel credito imobiliario",
+    "seguro-de-carro": "seguro auto carro cotacao renovar aplicativo uber",
+    "seguro-de-moto": "seguro moto motoboy entregas cotacao mototaxi",
     "consorcios": "consorcio carro casa",
 }
 
@@ -67,12 +76,25 @@ for s in services:
     s["url"] = "servicos/%s/" % s["slug"]
     s["grupo"] = sentence(s["group"])
     s["keys"] = CHAVES.get(s["slug"], "")
-    s["img_w"], s["img_h"] = (1200, 900) if s["slug"] in ("analise-de-solo", "georreferenciamento-rural", "georreferenciamento-urbano", "credito-com-garantia-de-veiculo") else (1200, 800)
+    s["img_w"], s["img_h"] = (1200, 900) if s["slug"] in ("analise-de-solo", "georreferenciamento-rural", "georreferenciamento-urbano", "credito-com-garantia-de-veiculo", "financiamento-de-veiculos", "refinanciamento-de-veiculos") else (1200, 800)
     agro = s["frente"] == "agro"
     s["cobertura"] = FRENTES[s["frente"]]["cobertura"]
-    s["title"] = ("%s no Pará | Agrociel" if agro else "%s | Agrociel") % s["name"]
+    s["title"] = s.get("seo_title") or ("%s no Pará | Agrociel" if agro else "%s | Agrociel") % s["name"]
     desc = s["lead"].rstrip(".") + (". Atendimento em todo o Pará." if agro else ". Atendimento em todo o Brasil pelo WhatsApp.")
-    s["description"] = desc if len(desc) <= 160 else s["lead"][:157].rsplit(" ", 1)[0] + "…"
+    if s.get("description") and s.get("seo_title"): desc = s["description"]
+    s["description"] = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "…"
+    s["ficha"] = None
+    if s["slug"] in FX.FORMS:
+        c = FX.FORMS[s["slug"]]
+        cfg = {"endpoint": "" if PREVIA else FICHA_URL}  # na prévia o envio é simulado
+        for k in ("kind", "kind_by", "veiculo"):
+            if c.get(k): cfg[k] = c[k]
+        s["ficha"] = {"steps": FX.campos_do_form(s["slug"]), "cfg": cfg, "chamada": s.get("chamada") or c["titulo"], "seguro": s["slug"].startswith("seguro")}
+    # páginas que levam para uma ficha
+    s["ficha_link"] = {"credito-com-garantia-de-veiculo": ("servicos/refinanciamento-de-veiculos/", "?tipo=egv", "Faça sua consulta com o veículo"),
+                       "credito-com-garantia-de-imovel": ("servicos/refinanciamento-de-imoveis/", "", "Faça sua consulta com o imóvel"),
+                       "portabilidade-e-refinanciamento": None,
+                       "seguro-de-carro-e-moto": ("servicos/seguro-de-carro/", "", "Cotar seguro de carro")}.get(s["slug"])
     s["wa_text"] = "Olá! Vim pelo site da Agrociel e gostaria de informações sobre %s." % s["name"]
     mesmos = [x for x in services if x is not s and x["frente"] == s["frente"]]
     s["relacionados"] = [x for x in mesmos if x["group"] == s["group"]][:3]
@@ -96,7 +118,7 @@ def render(tpl, out_rel, **ctx):
         return rel + path + frag
     ctx["services_json"] = json.dumps([{"name": x["name"], "area": FRENTES[x["frente"]]["nome"], "url": u(x["url"]), "keys": x["keys"]} for x in services], ensure_ascii=False).replace("</", "<\\/")
     ctx.update(u=u, a=lambda p: rel + p, abs_url=lambda p="": SITE + p, frentes=FRENTES, frentes_svcs=frentes_svcs, services=services,
-               cidades=CIDADES, topo=TOPO, previa=PREVIA, hoje=HOJE, out_rel=out_rel)
+               cidades=CIDADES, topo=TOPO, previa=PREVIA, hoje=HOJE, out_rel=out_rel, ufs=FX.UFS, anos=FX.ANOS)
     path = os.path.join(ROOT, out_rel); os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
     htmltxt = env.get_template(tpl).render(**ctx)
     open(path, "w", encoding="utf-8").write(htmltxt)

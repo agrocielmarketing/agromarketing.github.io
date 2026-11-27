@@ -212,5 +212,6 @@
 
 <script>window.AGROCIEL={service:{{ (s.name if s else '')|tojson }},services:{{ services_json|safe }}};</script>
 <script src="{{ a('assets/js/site.js') }}" defer></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

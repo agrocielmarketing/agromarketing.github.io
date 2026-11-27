@@ -25,15 +25,25 @@
     <p class="page-hero-lead">{{ s.lead }}</p>
     <div class="hero-chips">
       <span>{{ ic('pin' if agro else 'globe') }}{{ s.cobertura }}</span>
-      <span>{{ ic('clock') }}Primeira orientação pelo WhatsApp</span>
+      <span>{{ ic('clock') }}{{ 'Ficha online com protocolo na hora' if s.ficha else 'Primeira orientação pelo WhatsApp' }}</span>
     </div>
     <div class="hero-actions">
+      {% if s.ficha %}
+      <a class="btn btn-yellow" href="#consulta">{{ ic('file') }} Faça sua consulta</a>
+      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
+      {% elif s.ficha_link %}
+      <a class="btn btn-yellow" href="{{ u(s.ficha_link[0]) }}{{ s.ficha_link[1] }}#consulta">{{ ic('file') }} {{ s.ficha_link[2] }}</a>
+      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Quero informações</a>
+      {% else %}
       <a class="btn btn-yellow" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Quero informações</a>
       <button class="btn btn-ghost" type="button" data-agendar="{{ s.name }}">{{ ic('cal') }} Agendar atendimento</button>
+      {% endif %}
     </div>
   </div>
   <div class="page-hero-img"><img src="{{ a(s.image) }}" alt="Atendimento da Agrociel em {{ s.name }}" width="{{ s.img_w }}" height="{{ s.img_h }}" fetchpriority="high"></div>
 </section>
+
+{% if s.ficha %}{% set ficha = s.ficha %}{% include "_ficha.html" %}{% endif %}
 
 <section class="sec">
   <div class="wrap svc">
@@ -91,9 +101,15 @@
         {{ topo|safe }}
         <p class="status" data-status><i></i><span>Central online agora</span></p>
         <h2>Fale sobre {{ s.name }}</h2>
-        <p>A mensagem já vai identificada com este serviço. A central responde e informa os próximos passos.</p>
+        <p>{% if s.ficha %}Preencha a ficha nesta página: ela chega direto à central e um consultor fala com você.{% else %}A mensagem já vai identificada com este serviço. A central responde e informa os próximos passos.{% endif %}</p>
+        {% if s.ficha %}
+        <a class="btn btn-yellow" href="#consulta">{{ ic('file') }} Faça sua consulta</a>
+        <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Conversar no WhatsApp</a>
+        {% else %}
+        {% if s.ficha_link %}<a class="btn btn-yellow" href="{{ u(s.ficha_link[0]) }}{{ s.ficha_link[1] }}#consulta">{{ ic('file') }} {{ s.ficha_link[2] }}</a>{% endif %}
         <a class="btn btn-wa" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Conversar no WhatsApp</a>
         <button class="btn btn-ghost" type="button" data-agendar="{{ s.name }}">{{ ic('cal') }} Agendar atendimento</button>
+        {% endif %}
         <div class="aside-meta">
           <p>{{ ic('pin' if agro else 'globe') }}<span>{{ s.cobertura }}</span></p>
           <p>{{ ic('clock') }}<span>Segunda a sábado, das 8h às 18h</span></p>
@@ -128,9 +144,15 @@
     <span class="kicker" style="color:var(--yellow)">Fale com a Agrociel</span>
     <h2 style="--lw:{{ [longest, 9]|max }}">Quer entender se {{ s.name }} faz sentido para você?</h2>
     <div class="hero-actions">
+      {% if s.ficha %}
+      <a class="btn btn-yellow" href="#consulta">{{ ic('file') }} Solicite sua análise</a>
+      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
+      {% else %}
       <a class="btn btn-yellow" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Iniciar conversa</a>
       <button class="btn btn-ghost" type="button" data-agendar="{{ s.name }}">{{ ic('cal') }} Agendar</button>
+      {% endif %}
     </div>
   </div>
 </section>
 {% endblock %}
+{% block scripts %}{% if s.ficha %}<script src="{{ a('assets/js/ficha.js') }}" defer></script>{% endif %}{% endblock %}
