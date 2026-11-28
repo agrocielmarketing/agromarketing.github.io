@@ -41,7 +41,6 @@
 - [Antecipação do Saque-Aniversário FGTS](https://www.agrociel.com.br/servicos/antecipacao-saque-aniversario-fgts/): Orientação para antecipar valores futuros do saque-aniversário com garantia do saldo disponível no FGTS.
 - [Crédito por Meio do Cartão](https://www.agrociel.com.br/servicos/credito-por-meio-do-cartao/): Consulta de produtos formais de instituições parceiras que utilizam o cartão como meio de contratação ou pagamento.
 - [Crédito do Trabalhador — CLT](https://www.agrociel.com.br/servicos/credito-do-trabalhador-clt/): Atendimento para trabalhadores com carteira assinada consultarem modalidades disponíveis conforme vínculo e perfil.
-- [Seguro de Carro e Moto](https://www.agrociel.com.br/servicos/seguro-de-carro-e-moto/): Cotação de proteção veicular securitária conforme perfil, veículo e coberturas oferecidas pelas seguradoras parceiras.
 - [Seguro de Carro](https://www.agrociel.com.br/servicos/seguro-de-carro/): Peça a cotação do seguro do seu carro pelo site. Preencha a ficha e um consultor da Agrociel compara as opções das seguradoras parceiras para você.
 - [Seguro de Moto](https://www.agrociel.com.br/servicos/seguro-de-moto/): Peça a cotação do seguro da sua moto pelo site. Preencha a ficha e um consultor da Agrociel compara as opções das seguradoras parceiras para você.
 - [Consórcios de Imóveis, Veículos e Serviços](https://www.agrociel.com.br/servicos/consorcios/): Planejamento de compra por grupo de consórcio, com cartas de crédito e condições administradas por parceiras.

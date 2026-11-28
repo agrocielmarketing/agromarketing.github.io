@@ -43,12 +43,11 @@ CHAVES = {
     "credito-do-trabalhador-clt": "carteira assinada clt consignado privado",
     "antecipacao-saque-aniversario-fgts": "fgts saque aniversario",
     "emprestimo-na-conta-de-luz": "conta de luz energia",
-    "seguro-de-carro-e-moto": "seguro auto moto veiculo",
     "financiamento-de-veiculos": "financiar carro moto particular comprar veiculo simular simulacao financiamento de carro",
     "refinanciamento-de-veiculos": "refinanciar carro moto garantia veiculo quitado financiado egv car equity emprestimo com garantia",
     "financiamento-de-imoveis": "casa propria apartamento terreno financiar casa fgts simular",
     "refinanciamento-de-imoveis": "refinanciar casa home equity emprestimo com garantia de imovel credito imobiliario",
-    "seguro-de-carro": "seguro auto carro cotacao renovar aplicativo uber",
+    "seguro-de-carro": "seguro auto carro veiculo cotacao renovar aplicativo uber",
     "seguro-de-moto": "seguro moto motoboy entregas cotacao mototaxi",
     "consorcios": "consorcio carro casa",
 }
@@ -95,8 +94,7 @@ for s in services:
     # páginas que levam para uma ficha
     s["ficha_link"] = {"credito-com-garantia-de-veiculo": ("simular/garantia-veiculo/", "", "Faça sua consulta com o veículo"),
                        "credito-com-garantia-de-imovel": ("simular/refinanciamento-imovel/", "", "Faça sua consulta com o imóvel"),
-                       "portabilidade-e-refinanciamento": None,
-                       "seguro-de-carro-e-moto": ("cotar/seguro-carro/", "", "Cotar seguro de carro")}.get(s["slug"])
+                       "portabilidade-e-refinanciamento": None}.get(s["slug"])
     s["wa_text"] = "Olá! Vim pelo site da Agrociel e gostaria de informações sobre %s." % s["name"]
     mesmos = [x for x in services if x is not s and x["frente"] == s["frente"]]
     s["relacionados"] = [x for x in mesmos if x["group"] == s["group"]][:3]
@@ -150,6 +148,16 @@ for path, slug, preset in ATALHOS:
     f2["cfg"] = c2; s2["ficha"] = f2
     render("servico.html", path + "/index.html", page="servico", canonical=base["url"], s=s2)
 render("404.html", "404.html", page="404", canonical=None)
+
+# Página antiga "Seguro de Carro e Moto" (já indexada pelo Google): agora há uma página para cada seguro.
+# O endereço antigo leva para o seguro de carro, avisa o Google pelo canonical e não entra no sitemap.
+os.makedirs(os.path.join(ROOT, "servicos/seguro-de-carro-e-moto"), exist_ok=True)
+open(os.path.join(ROOT, "servicos/seguro-de-carro-e-moto/index.html"), "w", encoding="utf-8").write(
+    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Seguro de Carro | Agrociel</title>'
+    '<meta name="robots" content="noindex,follow"><link rel="canonical" href="%sservicos/seguro-de-carro/">'
+    '<meta http-equiv="refresh" content="0; url=../seguro-de-carro/%s"></head><body>'
+    '<p>Esta página mudou. <a href="../seguro-de-carro/%s">Seguro de carro</a> · <a href="../seguro-de-moto/%s">Seguro de moto</a></p>'
+    '<script>location.replace("../seguro-de-carro/%s")</script></body></html>\n' % ((SITE,) + ("index.html" if PREVIA else "",) * 4))
 
 # sitemap, robots e llms.txt
 urls = [("", "1.0"), ("para-voce/", "0.8"), ("agronegocio/", "0.8")] + [(s["url"], "0.7") for s in services] + [("politica-de-privacidade.html", "0.2"), ("termos-de-servico.html", "0.2")]
