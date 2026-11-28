@@ -91,6 +91,23 @@ for s in services:
         seguro = s["slug"].startswith("seguro")
         s["ficha"] = {"steps": FX.campos_do_form(s["slug"]), "cfg": cfg, "chamada": s.get("chamada") or c["titulo"], "seguro": seguro,
                       "cta": "Cote agora seu seguro" if seguro else "Simule agora"}
+    # convite do canto da tela: muda conforme o tipo de serviço
+    nome = " ".join(w if (w.isupper() and len(w) > 1) else w.lower() for w in s["name"].split())
+    if s["ficha"] and s["ficha"]["seguro"]:
+        s["convite"] = {"t": "Cote agora o seu %s" % nome, "p": "Preencha a ficha em 3 minutos e receba o protocolo na hora. Sem custo e sem compromisso.",
+                        "go": s["ficha"]["cta"], "wa": "Fale com um consultor"}
+    elif s["ficha"]:
+        s["convite"] = {"t": "Simule agora o seu %s" % nome, "p": "Preencha a ficha em 3 minutos e receba o protocolo na hora. Sem custo e sem compromisso.",
+                        "go": s["ficha"]["cta"], "wa": "Fale com um consultor"}
+    elif s["frente"] == "agro":
+        s["convite"] = {"t": "Precisa de %s na sua propriedade?" % nome, "p": "Contrate a Agrociel: atendemos produtores em todo o Pará. Peça seu orçamento sem compromisso.",
+                        "wa": "Contrate nosso serviço", "ag": "Agendar atendimento"}
+    elif s["frente"] == "assessoria":
+        s["convite"] = {"t": "Dúvidas sobre %s?" % nome, "p": "Um consultor analisa o seu caso e explica os próximos passos, sem custo.",
+                        "wa": "Fale com um consultor", "ag": "Agendar uma análise"}
+    else:
+        s["convite"] = {"t": "Dúvidas sobre %s?" % nome, "p": "Um consultor da Agrociel faz a análise com você, sem custo e sem compromisso.",
+                        "wa": "Fale com um consultor", "ag": "Agendar atendimento"}
     # páginas que levam para uma ficha
     s["ficha_link"] = {"credito-com-garantia-de-veiculo": ("simular/garantia-veiculo/", "", "Faça sua consulta com o veículo"),
                        "credito-com-garantia-de-imovel": ("simular/refinanciamento-imovel/", "", "Faça sua consulta com o imóvel"),

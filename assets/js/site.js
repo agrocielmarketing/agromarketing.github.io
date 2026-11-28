@@ -216,8 +216,7 @@
       fbtn.classList.remove('shake'); void fbtn.offsetWidth; fbtn.classList.add('shake');
     }, 12000);
 
-    /* Convite: um cartão pequeno no canto (não cobre a página), uma vez por visita,
-       depois de 40 s na página ou de ler mais da metade dela. */
+    /* Convite: um cartão pequeno no canto (não cobre a página), uma vez por visita. */
     var conv = $('#convite');
     if (conv) {
       var cdone = false; try { cdone = sessionStorage.getItem('agConvite') === '1'; } catch (_) {}
@@ -227,10 +226,14 @@
         cdone = true; try { sessionStorage.setItem('agConvite', '1'); } catch (_) {}
         hideB(); conv.hidden = false; requestAnimationFrame(function () { conv.classList.add('on'); });
       };
-      setTimeout(openC, 40000);
+      /* só depois de 30 s na página E de o cliente ter lido quase tudo (80%); quem não rola a página vê aos 90 s */
+      var leu = false;
+      var tenta = function () { if (!cdone && leu && Date.now() - t0 >= 30000) openC(); };
       window.addEventListener('scroll', function () {
-        var h = d.documentElement; if (!cdone && Date.now() - t0 > 12000 && (h.scrollTop + innerHeight) / h.scrollHeight > 0.6) openC();
+        var h = d.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.8) { leu = true; tenta(); }
       }, { passive: true });
+      setInterval(tenta, 2000);
+      setTimeout(openC, 90000);
       $('.convite-x', conv).addEventListener('click', closeC);
       conv.addEventListener('click', function (e) {
         if (e.target.closest('[data-convite-agenda]')) { closeC(); modalSet(true, CFG.service || ''); }
