@@ -200,14 +200,16 @@
   </div>
 </div>
 
+{% set cv = s.convite if s and s.convite else {"t": "Quer ajuda para escolher o serviço certo?", "p": "Converse com a nossa equipe ou agende um atendimento. Sem custo e sem compromisso.", "wa": "Fale com a Agrociel agora", "ag": "Agendar atendimento"} %}
 <aside class="convite" id="convite" aria-label="Convite para atendimento" hidden>
   <button type="button" class="convite-x" aria-label="Fechar">{{ ic('x') }}</button>
-  <p class="convite-k"><i></i>Agrociel online agora</p>
-  <p class="convite-t">{% if s %}Dúvidas sobre {{ s.name }}?{% else %}Quer ajuda para escolher o serviço certo?{% endif %}</p>
-  <p class="convite-p">{% if s and s.ficha %}Simule agora pela ficha ou fale direto com a nossa equipe. Sem custo e sem compromisso.{% else %}Converse com a nossa equipe ou agende um atendimento. Sem custo e sem compromisso.{% endif %}</p>
+  <p class="convite-k"><i></i>Atendimento Agrociel</p>
+  <p class="convite-t">{{ cv.t }}</p>
+  <p class="convite-p">{{ cv.p }}</p>
   <div class="convite-a">
-    <a class="btn btn-wa btn-sm" href="{{ WA }}{{ (s.wa_text if s else 'Olá! Vim pelo site e quero falar com a Agrociel.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Fale com a Agrociel agora</a>
-    {% if s and s.ficha %}<a class="btn btn-line btn-sm" href="#consulta" data-convite-go>{{ ic('file') }} {{ s.ficha.cta }}</a>{% else %}<button type="button" class="btn btn-line btn-sm" data-convite-agenda>{{ ic('cal') }} Agendar atendimento</button>{% endif %}
+    {% if cv.go %}<a class="btn btn-yellow btn-sm" href="#consulta" data-convite-go>{{ ic('file') }} {{ cv.go }}</a>{% endif %}
+    <a class="btn {{ 'btn-line' if cv.go else 'btn-wa' }} btn-sm" href="{{ WA }}{{ (s.wa_text if s else 'Olá! Vim pelo site e quero falar com a Agrociel.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} {{ cv.wa }}</a>
+    {% if cv.ag %}<button type="button" class="btn btn-line btn-sm" data-convite-agenda>{{ ic('cal') }} {{ cv.ag }}</button>{% endif %}
   </div>
 </aside>
 <div class="fab">
