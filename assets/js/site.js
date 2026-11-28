@@ -72,7 +72,7 @@
       if (!n) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
       items = CFG.services.filter(function (s) { return norm(s.name + ' ' + s.area + ' ' + (s.keys || '')).indexOf(n) > -1; }).slice(0, 8);
       list.innerHTML = items.length ? items.map(function (s, i) { return '<li role="option" id="fo-' + i + '" aria-selected="false"><a href="' + s.url + '">' + s.name + '<small>' + s.area + '</small></a></li>'; }).join('')
-        : '<li class="finder-empty">Não encontramos esse serviço. Fale com a central pelo WhatsApp que a gente orienta.</li>';
+        : '<li class="finder-empty">Não encontramos esse serviço. Fale com a Agrociel pelo WhatsApp que a gente orienta.</li>';
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
     }
     function mark() { $$('li[role=option]', list).forEach(function (li, i) { li.setAttribute('aria-selected', i === active ? 'true' : 'false'); }); input.setAttribute('aria-activedescendant', active > -1 ? 'fo-' + active : ''); }
@@ -202,5 +202,42 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { fab.classList.toggle('fab-away', es[0].isIntersecting && window.innerWidth < 900); }, { threshold: 0.15 }).observe(ficha);
     }
     if (!seen) setTimeout(function () { if (panel.hidden) { bubble.classList.add('is-shown'); setTimeout(hideB, 14000); } try { sessionStorage.setItem('agBubble', '1'); } catch (_) {} }, 4500);
+
+    /* Quem fica lendo a página: o botão dá uma balançada de tempos em tempos (só depois de 25 s,
+       nunca com o painel aberto, digitando num formulário ou com a ficha na tela). */
+    var t0 = Date.now(), typing = false;
+    d.addEventListener('focusin', function (e) { typing = !!(e.target.closest && e.target.closest('form')); });
+    d.addEventListener('focusout', function () { typing = false; });
+    var fichaVis = false;
+    if (ficha && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { fichaVis = es[0].isIntersecting; }).observe(ficha);
+    var quiet = function () { return !panel.hidden || typing || fichaVis || d.hidden || (modal && modal.classList.contains('is-open')); };
+    setInterval(function () {
+      if (reduce || quiet() || Date.now() - t0 < 25000) return;
+      fbtn.classList.remove('shake'); void fbtn.offsetWidth; fbtn.classList.add('shake');
+    }, 12000);
+
+    /* Convite: um cartão pequeno no canto (não cobre a página), uma vez por visita,
+       depois de 40 s na página ou de ler mais da metade dela. */
+    var conv = $('#convite');
+    if (conv) {
+      var cdone = false; try { cdone = sessionStorage.getItem('agConvite') === '1'; } catch (_) {}
+      var closeC = function () { conv.classList.remove('on'); setTimeout(function () { conv.hidden = true; }, 350); };
+      var openC = function () {
+        if (cdone || quiet()) return;
+        cdone = true; try { sessionStorage.setItem('agConvite', '1'); } catch (_) {}
+        hideB(); conv.hidden = false; requestAnimationFrame(function () { conv.classList.add('on'); });
+      };
+      setTimeout(openC, 40000);
+      window.addEventListener('scroll', function () {
+        var h = d.documentElement; if (!cdone && Date.now() - t0 > 12000 && (h.scrollTop + innerHeight) / h.scrollHeight > 0.6) openC();
+      }, { passive: true });
+      $('.convite-x', conv).addEventListener('click', closeC);
+      conv.addEventListener('click', function (e) {
+        if (e.target.closest('[data-convite-agenda]')) { closeC(); modalSet(true, CFG.service || ''); }
+        else if (e.target.closest('[data-convite-go]')) { closeC(); }
+        else if (e.target.closest('a')) closeC();
+      });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !conv.hidden) closeC(); });
+    }
   }
 })();
