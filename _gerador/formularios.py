@@ -70,6 +70,17 @@ F = {
     "finalidade": dict(label="Para que vai usar o crédito?", t="text", req=False, ph="Ex.: quitar dívidas, reforma, capital de giro", show="produto=cgi"),
     "instituicaoDevedora": dict(label="Com qual banco é a dívida?", t="text", half=True, ph="Ex.: Caixa", show="produto=iq|iq_portabilidade"),
     "banco": dict(label="Em qual banco você tem conta?", t="select", half=True, req=False, opts=[("bb", "Banco do Brasil"), ("caixa", "Caixa"), ("itau", "Itaú"), ("bradesco", "Bradesco"), ("santander", "Santander"), ("nubank", "Nubank"), ("inter", "Inter"), ("sicoob", "Sicoob"), ("sicredi", "Sicredi"), ("basa", "Banco da Amazônia"), ("banpara", "Banpará"), ("outro", "Outro")]),
+    # seguro veicular (igual à ficha de indicação dos parceiros)
+    "tipoSeguro": dict(label="O seguro que você quer contratar é", t="radio", opts=[("novo", "Contrato novo"), ("renovacao", "Renovação de seguro")], note="renovacao=Se for renovação, deixe a apólice ou a cotação atual à mão. O consultor vai combinar com você uma forma segura de enviar."),
+    "anoFab": dict(label="Ano de fabricação", t="year", half=True),
+    "financiado": dict(label="O veículo é financiado?", t="radio", opts=SN),
+    "usoTipo": dict(label="Tipo de uso do veículo", t="radio", opts=[("particular", "Particular"), ("comercial", "Comercial")]),
+    "aplicativo": dict(label="Usa para aplicativos (Uber, 99 etc.)?", t="radio", opts=SN),
+    "kmMes": dict(label="Média de quilômetros rodados por mês", t="int", half=True, ph="Ex.: 1000"),
+    "garagemCasa": dict(label="O veículo fica guardado em garagem coberta na residência?", t="radio", opts=SN),
+    "estacionaTrabalho": dict(label="No local de trabalho, onde o veículo fica estacionado?", t="radio", col=True, opts=[("coberta", "Garagem coberta"), ("descoberta", "Garagem descoberta"), ("fechado", "Estacionamento fechado"), ("via_publica", "Via pública"), ("nao_usa", "Não uso para ir ao trabalho")]),
+    "faculdade": dict(label="Usa o veículo para ir à faculdade?", t="radio", opts=SN),
+    "estacionaFaculdade": dict(label="Na faculdade, onde o veículo fica estacionado?", t="radio", col=True, req=True, show="faculdade=sim", opts=[("coberta", "Garagem coberta"), ("descoberta", "Garagem descoberta"), ("fechado", "Estacionamento fechado"), ("via_publica", "Via pública")]),
     "tipoContaItau": dict(label="Qual o tipo da sua conta Itaú?", t="radio", req=False, opts=[("personnalite", "Personnalité"), ("uniclass2", "Uniclass"), ("outra", "Outra")], show="banco=itau"),
 }
 
@@ -93,6 +104,15 @@ IMOVEL_ROT = {"cep": ("CEP do imóvel", "Preenchemos o endereço do imóvel para
               "valorDesejado": ("Valor do financiamento ou crédito", "Quanto você quer pedir."), "saldoDevedor": ("Valor da dívida do imóvel", None),
               "empresa": ("Empresa onde trabalha", None)}
 
+# Seguro veicular, na ordem da ficha de indicação: tipo de seguro, cliente, veículo, utilização.
+SEGURO_STEPS = [
+    step("Tipo de seguro", "tipoSeguro"),
+    step("Seus dados", "nome", "cpf", "rg", "nascimento", "estadoCivil", "email", "telefone", "cep", "endereco", "numero", "complemento", "bairro", "cidade", "uf", "profissao", "renda", "empresa"),
+    step("Dados do veículo", "placa", "marca", "modelo", "anoFab", "ano", "financiado"),
+    step("Utilização do veículo", "usoTipo", "aplicativo", "kmMes", "garagemCasa", "estacionaTrabalho", "faculdade", "estacionaFaculdade", "condutorJovem"),
+]
+SEGURO_ROT = {"renda": ("Renda comprovada", None), "modelo": ("Modelo completo", None), "condutorJovem": ("Há condutores entre 18 e 25 anos que usam o veículo?", None)}
+
 FORMS = {
     "financiamento-de-veiculos": {"kind": "veiculo_financiamento", "titulo": "Financiamento de veículo", "steps": [
         step("Seu veículo", "tipoVeiculo", "marca", "modelo", "ano", "placa", "valorVeiculo", "entrada", "prazo", "compraParticular"),
@@ -104,14 +124,8 @@ FORMS = {
         "mostrar": {"saldoDevedor": "quitado=nao"}},
     "financiamento-de-imoveis": {"kind_by": IMOVEL_KIND, "titulo": "Crédito imobiliário", "preset": {"produto": "aquisicao"}, "steps": IMOVEL_STEPS, "rotulos": IMOVEL_ROT},
     "refinanciamento-de-imoveis": {"kind_by": IMOVEL_KIND, "titulo": "Crédito imobiliário", "preset": {"produto": "cgi"}, "steps": IMOVEL_STEPS, "rotulos": IMOVEL_ROT},
-    "seguro-de-carro": {"kind": "seguro_auto", "titulo": "Cotação de seguro de carro", "veiculo": "carro", "steps": [
-        step("Seu carro", "marca", "modelo", "ano", "placa", "usoVeiculo", "garagem", "condutorPrincipal", "condutorJovem", "seguroAtual", "vencimentoSeguro"),
-        PESSOA_SEGURO, step("Para finalizar", "observacao")],
-        "opcionais": ["placa"]},
-    "seguro-de-moto": {"kind": "seguro_moto", "titulo": "Cotação de seguro de moto", "veiculo": "moto", "steps": [
-        step("Sua moto", "marca", "modelo", "ano", "placa", "usoVeiculo", "garagem", "condutorPrincipal", "seguroAtual", "vencimentoSeguro"),
-        PESSOA_SEGURO, step("Para finalizar", "observacao")],
-        "opcionais": ["placa"]},
+    "seguro-de-carro": {"kind": "seguro_auto", "titulo": "Cotação de seguro de carro", "veiculo": "carro", "steps": SEGURO_STEPS, "rotulos": SEGURO_ROT},
+    "seguro-de-moto": {"kind": "seguro_moto", "titulo": "Cotação de seguro de moto", "veiculo": "moto", "steps": SEGURO_STEPS, "rotulos": SEGURO_ROT},
 }
 
 
@@ -130,6 +144,10 @@ def campos_do_form(slug):
                 if hint is not None: f["hint"] = hint
             if k == "saldoDevedor" and cfg.get("kind_by") is IMOVEL_KIND: f.update(req=True, hint=None, show="produto=iq|iq_portabilidade")
             if k == "tipoImovel" and cfg.get("kind_by") is IMOVEL_KIND: f["half"] = False
+            if k == "estadoCivil" and cfg.get("steps") is SEGURO_STEPS: f.update(t="radio", half=False, opts=[("solteiro", "Solteiro(a)"), ("casado", "Casado(a) ou união estável")])
+            if cfg.get("veiculo") == "moto" and k in ("garagemCasa", "estacionaTrabalho", "faculdade", "estacionaFaculdade", "financiado"):
+                f["label"] = f["label"].replace("O veículo", "A moto").replace("o veículo", "a moto")
+            if cfg.get("veiculo") == "moto" and k == "condutorJovem": f["label"] = "Há pilotos entre 18 e 25 anos que usam a moto?"
             if k == "prazo" and cfg.get("prazos"): f["opts"] = [(str(m), "%d meses (%d anos)" % (m, m // 12)) for m in cfg["prazos"]]
             if k == "marca": f["list"] = cfg.get("veiculo", "carro")
             if k == "garagem" and cfg.get("veiculo") == "moto": f["label"] = "Onde a moto fica guardada?"

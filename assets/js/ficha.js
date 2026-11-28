@@ -36,6 +36,7 @@
     cep: function (v) { v = digits(v).slice(0, 8); return v.replace(/(\d{5})(\d)/, '$1-$2'); },
     tel: function (v) { v = digits(v).slice(0, 11); if (v.length > 10) return v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3'); if (v.length > 6) return v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3'); if (v.length > 2) return v.replace(/(\d{2})(\d+)/, '($1) $2'); return v; },
     money: function (v) { v = digits(v).replace(/^0+/, '').slice(0, 10); return v ? Number(v).toLocaleString('pt-BR') : ''; },
+    int: function (v) { return digits(v).replace(/^0+(\d)/, '$1').slice(0, 5); },
     plate: function (v) { return String(v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 7); }
   };
   $$('input[data-t]').forEach(function (inp) {
@@ -98,6 +99,7 @@
   /* ---------- campos que dependem de outros ---------- */
   function conditions() {
     $$('[data-show]').forEach(function (b) { var p = b.getAttribute('data-show').split('='); var on = p[1].split('|').indexOf(val(p[0])) >= 0; b.hidden = !on; if (!on) show(b, ''); });
+    $$('[data-note-when]').forEach(function (n) { n.hidden = val(n.closest('.fx-field').getAttribute('data-k')) !== n.getAttribute('data-note-when'); });
     $$('[data-fx-clear]').forEach(function (btn) { btn.hidden = !btn.closest('fieldset').querySelector('input:checked'); });
     $$('[data-must]').forEach(function (b) { var v = val(b.getAttribute('data-k')); if (v) show(b, check(b)); });
     var tipo = cfg.veiculo || val('tipoVeiculo') || 'carro';
@@ -233,6 +235,21 @@
     show(fs, ''); conditions(); var r = fs.querySelector('input'); if (r) r.focus();
   });
   conditions();
+
+  /* chamada fixa: aparece quando nem o botão do topo nem a ficha estão na tela */
+  var sticky = document.querySelector('[data-fx-sticky]');
+  var heroBtn = document.querySelector('[data-fx-hero]');
+  if (sticky && 'IntersectionObserver' in window) {
+    var seen = { hero: true, card: false };
+    var upd = function () { var on = !seen.hero && !seen.card && !form.hidden; sticky.classList.toggle('on', on); sticky.setAttribute('aria-hidden', on ? 'false' : 'true'); sticky.tabIndex = on ? 0 : -1; };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target === card ? 'card' : 'hero'] = e.isIntersecting; }); upd(); }, { threshold: 0.05 });
+    io.observe(card); if (heroBtn) io.observe(heroBtn); else seen.hero = false;
+  }
+  /* link de campanha (…/#consulta): abre direto na ficha */
+  if (location.hash === '#consulta') {
+    var abre = function () { card.scrollIntoView({ block: 'start' }); };
+    if (document.readyState === 'complete') setTimeout(abre, 60); else window.addEventListener('load', function () { setTimeout(abre, 60); });
+  }
 
   /* botões "Faça sua consulta" levam até a ficha */
   [].slice.call(document.querySelectorAll('a[href="#consulta"]')).forEach(function (a) {

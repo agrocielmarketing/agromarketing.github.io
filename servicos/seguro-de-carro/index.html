@@ -135,7 +135,7 @@
       <span><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>Ficha online com protocolo na hora</span>
     </div>
     <div class="hero-actions">
-      <a class="btn btn-yellow" href="#consulta"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg> Faça sua consulta</a>
+      <a class="btn btn-yellow btn-cta" href="#consulta" data-fx-hero><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg> <span>Cote agora seu seguro<small>Preencha a ficha online</small></span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       <a class="btn btn-ghost" href="https://wa.me/5591993099267?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Agrociel%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Seguro%20de%20Carro." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg> Falar com a central</a>
     </div>
   </div>
@@ -143,6 +143,7 @@
 </section>
 
 
+<a class="ficha-sticky" href="#consulta" data-fx-sticky aria-hidden="true" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg><span><b>Cote agora seu seguro</b><small>Preencha a ficha em 3 minutos</small></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
 <section class="sec ficha-sec" id="consulta" aria-labelledby="consulta-tit">
   <div class="wrap ficha-wrap">
     <div class="ficha-intro" data-rv>
@@ -150,7 +151,7 @@
       <h2 id="consulta-tit">Cote o seguro do seu carro</h2>
       <p>Preencha a ficha aqui mesmo no site. Você recebe um número de protocolo na hora e um consultor da Agrociel entra em contato para dar continuidade.</p>
       <ul class="ficha-pontos">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg><span><b>Cerca de 3 minutos</b>Tudo em 4 etapas curtas.</span></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg><span><b>Cerca de 3 minutos</b>Tudo em 5 etapas curtas.</span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-shield"></use></svg><span><b>Dados protegidos</b>Envio criptografado. Só a equipe autorizada vê a ficha completa.</span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg><span><b>Sem custo</b>A Agrociel não cobra nenhum valor antecipado.</span></li>
       </ul>
@@ -158,63 +159,18 @@
 
     <div class="ficha-card" data-ficha='{"endpoint": "https://cielchat.onrender.com/api/site/solicitacao", "kind": "seguro_auto", "veiculo": "carro"}'>
       <div class="ficha-top">
-        <p class="ficha-etapa"><span data-fx-n>Etapa 1 de 4</span> · <b data-fx-tit>Seu carro</b></p>
-        <div class="ficha-bar" aria-hidden="true"><i data-fx-bar style="width:25.0%"></i></div>
+        <p class="ficha-etapa"><span data-fx-n>Etapa 1 de 5</span> · <b data-fx-tit>Tipo de seguro</b></p>
+        <div class="ficha-bar" aria-hidden="true"><i data-fx-bar style="width:20.0%"></i></div>
       </div>
       <form class="ficha-form" novalidate autocomplete="on">
         <input type="text" name="site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <datalist id="fx-marcas"></datalist>
-        <div class="fx-step" data-step="1" data-titulo="Seu carro">
-          <div class="fx-grid"><div class="fx-field half" data-k="marca" data-req>
-  <label for="fx-marca">Marca</label>
-  <div class="fx-inp"><input id="fx-marca" name="marca" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: Fiat" list="fx-marcas" required></div>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="modelo" data-req>
-  <label for="fx-modelo">Modelo e versão</label>
-  <div class="fx-inp"><input id="fx-modelo" name="modelo" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: Argo 1.0 Drive" required></div>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="ano" data-req>
-  <label for="fx-ano">Ano do modelo</label>
-  <select id="fx-ano" name="ano" required><option value="">Ano</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option></select>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="placa">
-  <label for="fx-placa">Placa <small>(opcional)</small></label>
-  <div class="fx-inp"><input id="fx-placa" name="placa" type="text" inputmode="text" data-t="plate" autocomplete="off" placeholder="ABC1D23 (opcional)" maxlength="8" style="text-transform:uppercase"></div>
-  <p class="fx-err" role="alert"></p>
-</div>
-<fieldset class="fx-field fx-radio" data-k="usoVeiculo" data-req>
-  <legend>Como o veículo é usado?</legend>
-  <div class="fx-opts"><label><input type="radio" name="usoVeiculo" value="particular"><span>Particular</span></label><label><input type="radio" name="usoVeiculo" value="trabalho"><span>Trabalho</span></label><label><input type="radio" name="usoVeiculo" value="aplicativo"><span>Aplicativo / táxi</span></label></div>
-  <p class="fx-err" role="alert"></p>
+        <div class="fx-step" data-step="1" data-titulo="Tipo de seguro">
+          <div class="fx-grid"><fieldset class="fx-field fx-radio" data-k="tipoSeguro" data-req>
+  <legend>O seguro que você quer contratar é</legend>
+  <div class="fx-opts"><label><input type="radio" name="tipoSeguro" value="novo"><span>Contrato novo</span></label><label><input type="radio" name="tipoSeguro" value="renovacao"><span>Renovação de seguro</span></label></div>
+<p class="fx-note" data-note-when="renovacao" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span>Se for renovação, deixe a apólice ou a cotação atual à mão. O consultor vai combinar com você uma forma segura de enviar.</span></p>  <p class="fx-err" role="alert"></p>
 </fieldset>
-<fieldset class="fx-field fx-radio" data-k="garagem" data-req>
-  <legend>Onde o veículo fica guardado?</legend>
-  <div class="fx-opts"><label><input type="radio" name="garagem" value="casa_e_trabalho"><span>Em garagem em casa e no trabalho</span></label><label><input type="radio" name="garagem" value="so_casa"><span>Em garagem só em casa</span></label><label><input type="radio" name="garagem" value="nao"><span>Sem garagem</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<fieldset class="fx-field fx-radio" data-k="condutorPrincipal" data-req>
-  <legend>Você é o principal condutor?</legend>
-  <div class="fx-opts"><label><input type="radio" name="condutorPrincipal" value="sim"><span>Sim</span></label><label><input type="radio" name="condutorPrincipal" value="nao"><span>Não</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<fieldset class="fx-field fx-radio" data-k="condutorJovem" data-req>
-  <legend>Alguém de 18 a 25 anos dirige o carro?</legend>
-  <div class="fx-opts"><label><input type="radio" name="condutorJovem" value="sim"><span>Sim</span></label><label><input type="radio" name="condutorJovem" value="nao"><span>Não</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<fieldset class="fx-field fx-radio" data-k="seguroAtual" data-req>
-  <legend>O veículo já tem seguro?</legend>
-  <div class="fx-opts"><label><input type="radio" name="seguroAtual" value="sim"><span>Sim, quero renovar ou trocar</span></label><label><input type="radio" name="seguroAtual" value="nao"><span>Não</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<div class="fx-field half" data-k="vencimentoSeguro" data-show="seguroAtual=sim" hidden>
-  <label for="fx-vencimentoSeguro">Vencimento do seguro atual <small>(opcional)</small></label>
-  <div class="fx-inp"><input id="fx-vencimentoSeguro" name="vencimentoSeguro" type="text" inputmode="numeric" data-t="date" autocomplete="off" placeholder="dd/mm/aaaa"></div>
-  <p class="fx-err" role="alert"></p>
-</div>
 </div>
         </div>
         <div class="fx-step" data-step="2" data-titulo="Seus dados" hidden>
@@ -228,14 +184,24 @@
   <div class="fx-inp"><input id="fx-cpf" name="cpf" type="text" inputmode="numeric" data-t="cpf" autocomplete="off" placeholder="000.000.000-00" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
+<div class="fx-field half" data-k="rg" data-req>
+  <label for="fx-rg">RG</label>
+  <div class="fx-inp"><input id="fx-rg" name="rg" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Número do RG" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
 <div class="fx-field half" data-k="nascimento" data-req>
   <label for="fx-nascimento">Data de nascimento</label>
   <div class="fx-inp"><input id="fx-nascimento" name="nascimento" type="text" inputmode="numeric" data-t="date" autocomplete="bday" placeholder="dd/mm/aaaa" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
-<div class="fx-field half" data-k="estadoCivil" data-req>
-  <label for="fx-estadoCivil">Estado civil</label>
-  <select id="fx-estadoCivil" name="estadoCivil" required><option value="">Selecione</option><option value="solteiro">Solteiro(a)</option><option value="casado">Casado(a)</option><option value="uniao_estavel">União estável</option><option value="divorciado">Divorciado(a)</option><option value="viuvo">Viúvo(a)</option></select>
+<fieldset class="fx-field fx-radio" data-k="estadoCivil" data-req>
+  <legend>Estado civil</legend>
+  <div class="fx-opts"><label><input type="radio" name="estadoCivil" value="solteiro"><span>Solteiro(a)</span></label><label><input type="radio" name="estadoCivil" value="casado"><span>Casado(a) ou união estável</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<div class="fx-field half" data-k="email" data-req>
+  <label for="fx-email">E-mail</label>
+  <div class="fx-inp"><input id="fx-email" name="email" type="email" inputmode="email" data-t="email" autocomplete="email" placeholder="voce@email.com" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
 <div class="fx-field half" data-k="telefone" data-req>
@@ -243,15 +209,30 @@
   <div class="fx-inp"><input id="fx-telefone" name="telefone" type="tel" inputmode="tel" data-t="tel" autocomplete="tel-national" placeholder="(91) 99999-9999" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
-<div class="fx-field half" data-k="email" data-req>
-  <label for="fx-email">E-mail</label>
-  <div class="fx-inp"><input id="fx-email" name="email" type="email" inputmode="email" data-t="email" autocomplete="email" placeholder="voce@email.com" required></div>
-  <p class="fx-err" role="alert"></p>
-</div>
 <div class="fx-field half" data-k="cep" data-req>
   <label for="fx-cep">CEP</label>
   <div class="fx-inp"><input id="fx-cep" name="cep" type="text" inputmode="numeric" data-t="cep" autocomplete="postal-code" placeholder="00000-000" required></div>
 <small class="fx-hint">Preenchemos o endereço para você.</small>  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field" data-k="endereco" data-req>
+  <label for="fx-endereco">Rua / avenida</label>
+  <div class="fx-inp"><input id="fx-endereco" name="endereco" type="text" inputmode="text" data-t="text" autocomplete="address-line1" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="numero" data-req>
+  <label for="fx-numero">Número</label>
+  <div class="fx-inp"><input id="fx-numero" name="numero" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Nº ou S/N" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="complemento">
+  <label for="fx-complemento">Complemento <small>(opcional)</small></label>
+  <div class="fx-inp"><input id="fx-complemento" name="complemento" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Opcional"></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="bairro" data-req>
+  <label for="fx-bairro">Bairro</label>
+  <div class="fx-inp"><input id="fx-bairro" name="bairro" type="text" inputmode="text" data-t="text" autocomplete="off" required></div>
+  <p class="fx-err" role="alert"></p>
 </div>
 <div class="fx-field half" data-k="cidade" data-req>
   <label for="fx-cidade">Cidade</label>
@@ -263,17 +244,100 @@
   <select id="fx-uf" name="uf" autocomplete="address-level1" required><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
   <p class="fx-err" role="alert"></p>
 </div>
+<div class="fx-field half" data-k="profissao" data-req>
+  <label for="fx-profissao">Profissão</label>
+  <div class="fx-inp"><input id="fx-profissao" name="profissao" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: professora, autônomo, aposentado" required></div>
+  <p class="fx-err" role="alert"></p>
 </div>
-        </div>
-        <div class="fx-step" data-step="3" data-titulo="Para finalizar" hidden>
-          <div class="fx-grid"><div class="fx-field" data-k="observacao">
-  <label for="fx-observacao">Quer contar mais alguma coisa? <small>(opcional)</small></label>
-  <textarea id="fx-observacao" name="observacao" rows="3" maxlength="600" placeholder="Opcional"></textarea>
+<div class="fx-field half" data-k="renda" data-req>
+  <label for="fx-renda">Renda comprovada</label>
+  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-renda" name="renda" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="empresa">
+  <label for="fx-empresa">Empresa onde trabalha <small>(opcional)</small></label>
+  <div class="fx-inp"><input id="fx-empresa" name="empresa" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Opcional para autônomos"></div>
   <p class="fx-err" role="alert"></p>
 </div>
 </div>
         </div>
-        <div class="fx-step" data-step="4" data-titulo="Revisar e enviar" hidden>
+        <div class="fx-step" data-step="3" data-titulo="Dados do veículo" hidden>
+          <div class="fx-grid"><div class="fx-field half" data-k="placa" data-req>
+  <label for="fx-placa">Placa</label>
+  <div class="fx-inp"><input id="fx-placa" name="placa" type="text" inputmode="text" data-t="plate" autocomplete="off" placeholder="ABC1D23" maxlength="8" style="text-transform:uppercase" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="marca" data-req>
+  <label for="fx-marca">Marca</label>
+  <div class="fx-inp"><input id="fx-marca" name="marca" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: Fiat" list="fx-marcas" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="modelo" data-req>
+  <label for="fx-modelo">Modelo completo</label>
+  <div class="fx-inp"><input id="fx-modelo" name="modelo" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: Argo 1.0 Drive" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="anoFab" data-req>
+  <label for="fx-anoFab">Ano de fabricação</label>
+  <select id="fx-anoFab" name="anoFab" required><option value="">Ano</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option></select>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="ano" data-req>
+  <label for="fx-ano">Ano do modelo</label>
+  <select id="fx-ano" name="ano" required><option value="">Ano</option><option>2027</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option></select>
+  <p class="fx-err" role="alert"></p>
+</div>
+<fieldset class="fx-field fx-radio" data-k="financiado" data-req>
+  <legend>O veículo é financiado?</legend>
+  <div class="fx-opts"><label><input type="radio" name="financiado" value="sim"><span>Sim</span></label><label><input type="radio" name="financiado" value="nao"><span>Não</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+</div>
+        </div>
+        <div class="fx-step" data-step="4" data-titulo="Utilização do veículo" hidden>
+          <div class="fx-grid"><fieldset class="fx-field fx-radio" data-k="usoTipo" data-req>
+  <legend>Tipo de uso do veículo</legend>
+  <div class="fx-opts"><label><input type="radio" name="usoTipo" value="particular"><span>Particular</span></label><label><input type="radio" name="usoTipo" value="comercial"><span>Comercial</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<fieldset class="fx-field fx-radio" data-k="aplicativo" data-req>
+  <legend>Usa para aplicativos (Uber, 99 etc.)?</legend>
+  <div class="fx-opts"><label><input type="radio" name="aplicativo" value="sim"><span>Sim</span></label><label><input type="radio" name="aplicativo" value="nao"><span>Não</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<div class="fx-field half" data-k="kmMes" data-req>
+  <label for="fx-kmMes">Média de quilômetros rodados por mês</label>
+  <div class="fx-inp"><input id="fx-kmMes" name="kmMes" type="text" inputmode="numeric" data-t="int" autocomplete="off" placeholder="Ex.: 1000" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<fieldset class="fx-field fx-radio" data-k="garagemCasa" data-req>
+  <legend>O veículo fica guardado em garagem coberta na residência?</legend>
+  <div class="fx-opts"><label><input type="radio" name="garagemCasa" value="sim"><span>Sim</span></label><label><input type="radio" name="garagemCasa" value="nao"><span>Não</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<fieldset class="fx-field fx-radio" data-k="estacionaTrabalho" data-req>
+  <legend>No local de trabalho, onde o veículo fica estacionado?</legend>
+  <div class="fx-opts col"><label><input type="radio" name="estacionaTrabalho" value="coberta"><span>Garagem coberta</span></label><label><input type="radio" name="estacionaTrabalho" value="descoberta"><span>Garagem descoberta</span></label><label><input type="radio" name="estacionaTrabalho" value="fechado"><span>Estacionamento fechado</span></label><label><input type="radio" name="estacionaTrabalho" value="via_publica"><span>Via pública</span></label><label><input type="radio" name="estacionaTrabalho" value="nao_usa"><span>Não uso para ir ao trabalho</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<fieldset class="fx-field fx-radio" data-k="faculdade" data-req>
+  <legend>Usa o veículo para ir à faculdade?</legend>
+  <div class="fx-opts"><label><input type="radio" name="faculdade" value="sim"><span>Sim</span></label><label><input type="radio" name="faculdade" value="nao"><span>Não</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<fieldset class="fx-field fx-radio" data-k="estacionaFaculdade" data-show="faculdade=sim" hidden data-req>
+  <legend>Na faculdade, onde o veículo fica estacionado?</legend>
+  <div class="fx-opts col"><label><input type="radio" name="estacionaFaculdade" value="coberta"><span>Garagem coberta</span></label><label><input type="radio" name="estacionaFaculdade" value="descoberta"><span>Garagem descoberta</span></label><label><input type="radio" name="estacionaFaculdade" value="fechado"><span>Estacionamento fechado</span></label><label><input type="radio" name="estacionaFaculdade" value="via_publica"><span>Via pública</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<fieldset class="fx-field fx-radio" data-k="condutorJovem" data-req>
+  <legend>Há condutores entre 18 e 25 anos que usam o veículo?</legend>
+  <div class="fx-opts"><label><input type="radio" name="condutorJovem" value="sim"><span>Sim</span></label><label><input type="radio" name="condutorJovem" value="nao"><span>Não</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+</div>
+        </div>
+        <div class="fx-step" data-step="5" data-titulo="Revisar e enviar" hidden>
           <div class="fx-review" data-fx-review></div>
           <div class="fx-field fx-check" data-k="aceite" data-req>
             <label><input type="checkbox" name="aceite" value="1"><span>Li e aceito a <a href="../../politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo a Agrociel a usar estes dados para analisar minha solicitação e entrar em contato comigo.</span></label>
@@ -350,7 +414,7 @@
         <p class="status" data-status><i></i><span>Central online agora</span></p>
         <h2>Fale sobre Seguro de Carro</h2>
         <p>Preencha a ficha nesta página: ela chega direto à central e um consultor fala com você.</p>
-        <a class="btn btn-yellow" href="#consulta"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg> Faça sua consulta</a>
+        <a class="btn btn-yellow btn-cta" href="#consulta"><svg class="ic" aria-hidden="true"><use href="#i-file"></use></svg> Cote agora seu seguro</a>
         <a class="btn btn-ghost" href="https://wa.me/5591993099267?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Agrociel%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Seguro%20de%20Carro." target="_blank" rel="noopener"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.29A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg> Conversar no WhatsApp</a>
         <div class="aside-meta">
           <p><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg><span>Atendimento em todo o Brasil</span></p>

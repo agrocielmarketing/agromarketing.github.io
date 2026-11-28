@@ -636,3 +636,24 @@ p{margin:0}
 .fx-clear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .fx-clear:hover{color:var(--navy);border-color:var(--navy)}
 .fx-opts.col label{flex:none}
+
+/* chamada animada para a ficha */
+.btn-cta{position:relative;overflow:hidden;isolation:isolate;animation:ctaPulse 2.4s var(--ease) infinite}
+.btn-cta>span{display:grid;text-align:left;line-height:1.15}
+.btn-cta>span small{font-size:12px;font-weight:600;opacity:.8}
+.btn-cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:ctaShine 3.2s ease-in-out infinite}
+.btn-cta .ic:last-child{animation:ctaNudge 1.6s var(--ease) infinite}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(255,179,0,.55)}70%{box-shadow:0 0 0 16px rgba(255,179,0,0)}100%{box-shadow:0 0 0 0 rgba(255,179,0,0)}}
+@keyframes ctaShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@keyframes ctaNudge{0%,100%{transform:none}50%{transform:translateX(4px)}}
+.ficha-sticky{position:fixed;left:20px;bottom:22px;z-index:60;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 14px;background:var(--yellow);color:var(--deep);text-decoration:none;box-shadow:0 14px 34px rgba(3,26,71,.28);border:2px solid #fff;transform:translateY(140%);opacity:0;pointer-events:none;transition:transform .45s var(--ease-out),opacity .3s}
+.ficha-sticky.on{transform:none;opacity:1;pointer-events:auto;animation:ctaShake 5s ease-in-out 1s infinite}
+.ficha-sticky .ic{font-size:20px;flex:none}
+.ficha-sticky span{display:grid;line-height:1.15}
+.ficha-sticky b{font-size:15px}
+.ficha-sticky small{font-size:12px;font-weight:600;opacity:.8}
+@keyframes ctaShake{0%,86%,100%{transform:none}88%{transform:translateX(-4px) rotate(-1.5deg)}90%{transform:translateX(4px) rotate(1.5deg)}92%{transform:translateX(-3px) rotate(-1deg)}94%{transform:translateX(3px) rotate(1deg)}96%{transform:none}}
+.fx-note{display:flex;gap:10px;align-items:flex-start;margin:6px 0 0;padding:10px 12px;background:#fff8e6;border-left:3px solid var(--yellow);font-size:14px;color:var(--ink)}
+.fx-note .ic{flex:none;color:#b07a00;margin-top:2px}
+@media (max-width:620px){.ficha-sticky{left:12px;right:84px;bottom:16px}.btn-cta>span small{display:none}}
+@media (prefers-reduced-motion:reduce){.btn-cta,.btn-cta::after,.btn-cta .ic,.ficha-sticky.on{animation:none}}
