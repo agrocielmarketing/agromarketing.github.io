@@ -246,7 +246,7 @@
     io.observe(card); if (heroBtn) io.observe(heroBtn); else seen.hero = false;
   }
   /* link de campanha (…/#consulta): abre direto na ficha */
-  if (location.hash === '#consulta' || q.has('ficha')) { /* ?ficha=1 funciona mesmo quando a Meta acrescenta parâmetros no fim do link */
+  if (cfg.abrir || location.hash === '#consulta' || q.has('ficha')) { /* endereços curtos (/simular/…, /cotar/…) abrem direto na ficha */ /* ?ficha=1 funciona mesmo quando a Meta acrescenta parâmetros no fim do link */
     var abre = function () { card.scrollIntoView({ block: 'start' }); };
     if (document.readyState === 'complete') setTimeout(abre, 60); else window.addEventListener('load', function () { setTimeout(abre, 60); });
   }

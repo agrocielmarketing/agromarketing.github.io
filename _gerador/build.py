@@ -93,10 +93,10 @@ for s in services:
         s["ficha"] = {"steps": FX.campos_do_form(s["slug"]), "cfg": cfg, "chamada": s.get("chamada") or c["titulo"], "seguro": seguro,
                       "cta": "Cote agora seu seguro" if seguro else "Simule agora"}
     # páginas que levam para uma ficha
-    s["ficha_link"] = {"credito-com-garantia-de-veiculo": ("servicos/refinanciamento-de-veiculos/", "?tipo=egv", "Faça sua consulta com o veículo"),
-                       "credito-com-garantia-de-imovel": ("servicos/refinanciamento-de-imoveis/", "", "Faça sua consulta com o imóvel"),
+    s["ficha_link"] = {"credito-com-garantia-de-veiculo": ("simular/garantia-veiculo/", "", "Faça sua consulta com o veículo"),
+                       "credito-com-garantia-de-imovel": ("simular/refinanciamento-imovel/", "", "Faça sua consulta com o imóvel"),
                        "portabilidade-e-refinanciamento": None,
-                       "seguro-de-carro-e-moto": ("servicos/seguro-de-carro/", "", "Cotar seguro de carro")}.get(s["slug"])
+                       "seguro-de-carro-e-moto": ("cotar/seguro-carro/", "", "Cotar seguro de carro")}.get(s["slug"])
     s["wa_text"] = "Olá! Vim pelo site da Agrociel e gostaria de informações sobre %s." % s["name"]
     mesmos = [x for x in services if x is not s and x["frente"] == s["frente"]]
     s["relacionados"] = [x for x in mesmos if x["group"] == s["group"]][:3]
@@ -136,6 +136,19 @@ pages.append(render("categoria.html", "agronegocio/index.html", page="agronegoci
                     blocos=[("agro", FRENTES["agro"], frentes_svcs["agro"], cats["/agronegocio"]["sections"][0])]))
 for s in services:
     pages.append(render("servico.html", "servicos/%s/index.html" % s["slug"], page="servico", canonical=s["url"], s=s))
+
+# Endereços curtos das fichas (para anúncios e divulgação): abrem a página do serviço já na ficha.
+# O canonical aponta para a página do serviço, para o Google não contar como página repetida.
+ATALHOS = [("simular/financiamento-veiculo", "financiamento-de-veiculos", {}), ("simular/refinanciamento-veiculo", "refinanciamento-de-veiculos", {"quitado": "nao"}),
+           ("simular/garantia-veiculo", "refinanciamento-de-veiculos", {"quitado": "sim"}), ("simular/financiamento-imovel", "financiamento-de-imoveis", {}),
+           ("simular/refinanciamento-imovel", "refinanciamento-de-imoveis", {}), ("cotar/seguro-carro", "seguro-de-carro", {}), ("cotar/seguro-moto", "seguro-de-moto", {})]
+by_slug = {x["slug"]: x for x in services}
+for path, slug, preset in ATALHOS:
+    base = by_slug[slug]
+    s2 = dict(base); f2 = dict(base["ficha"]); c2 = dict(f2["cfg"]); c2["abrir"] = True
+    if preset: c2["preset"] = dict(c2.get("preset", {}), **preset)
+    f2["cfg"] = c2; s2["ficha"] = f2
+    render("servico.html", path + "/index.html", page="servico", canonical=base["url"], s=s2)
 render("404.html", "404.html", page="404", canonical=None)
 
 # sitemap, robots e llms.txt
