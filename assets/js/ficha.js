@@ -97,7 +97,8 @@
 
   /* ---------- campos que dependem de outros ---------- */
   function conditions() {
-    $$('[data-show]').forEach(function (b) { var p = b.getAttribute('data-show').split('='); var on = val(p[0]) === p[1]; b.hidden = !on; });
+    $$('[data-show]').forEach(function (b) { var p = b.getAttribute('data-show').split('='); var on = p[1].split('|').indexOf(val(p[0])) >= 0; b.hidden = !on; if (!on) show(b, ''); });
+    $$('[data-fx-clear]').forEach(function (btn) { btn.hidden = !btn.closest('fieldset').querySelector('input:checked'); });
     $$('[data-must]').forEach(function (b) { var v = val(b.getAttribute('data-k')); if (v) show(b, check(b)); });
     var tipo = cfg.veiculo || val('tipoVeiculo') || 'carro';
     var dl = document.getElementById('fx-marcas');
@@ -223,6 +224,14 @@
   var q = new URLSearchParams(location.search);
   if (q.get('tipo') === 'egv' && form.elements.quitado) { $$('input[name=quitado]').forEach(function (r) { r.checked = r.value === 'sim'; }); }
   if (q.get('tipo') === 'refin' && form.elements.quitado) { $$('input[name=quitado]').forEach(function (r) { r.checked = r.value === 'nao'; }); }
+  /* respostas já marcadas conforme a página (ex.: financiamento já abre em "Comprar um imóvel") */
+  Object.keys(cfg.preset || {}).forEach(function (k) { $$('input[name="' + k + '"]').forEach(function (r) { r.checked = r.value === cfg.preset[k]; }); });
+  /* "Limpar seleção" nas perguntas opcionais */
+  form.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-fx-clear]'); if (!btn) return;
+    var fs = btn.closest('fieldset'); $$('input', fs).forEach(function (r) { r.checked = false; });
+    show(fs, ''); conditions(); var r = fs.querySelector('input'); if (r) r.focus();
+  });
   conditions();
 
   /* botões "Faça sua consulta" levam até a ficha */

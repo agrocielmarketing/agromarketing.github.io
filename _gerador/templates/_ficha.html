@@ -5,7 +5,8 @@
 {% if f.t == 'radio' %}
 <fieldset class="fx-field fx-radio{{ ' half' if f.half }}" data-k="{{ f.k }}"{% if f.show %} data-show="{{ f.show }}" hidden{% endif %}{% if f.must %} data-must="{{ f.must }}" data-must-msg="{{ f.must_msg }}"{% endif %}{% if f.req %} data-req{% endif %}>
   <legend>{{ f.label }}{% if not f.req %} <small>(opcional)</small>{% endif %}</legend>
-  <div class="fx-opts">{% for v, l in f.opts %}<label><input type="radio" name="{{ f.k }}" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}</div>
+  <div class="fx-opts{{ ' col' if f.col }}">{% for v, l in f.opts %}<label><input type="radio" name="{{ f.k }}" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}</div>
+  {% if not f.req %}<button type="button" class="fx-clear" data-fx-clear hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 20H20M4.3 15.3l9.4-9.4a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L13.4 17.8a2 2 0 0 1-1.4.6H8.5a2 2 0 0 1-1.4-.6l-2.8-2.8a2 2 0 0 1 0-2.8zM9 10.6l5.4 5.4"/></svg>Limpar seleção</button>{% endif %}
   <p class="fx-err" role="alert"></p>
 </fieldset>
 {% elif f.t == 'check' %}

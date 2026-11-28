@@ -630,3 +630,9 @@ p{margin:0}
 
 .fab{transition:opacity .3s,transform .3s var(--ease)}
 .fab.fab-away{opacity:0;transform:translateY(24px);pointer-events:none}
+.fx-opts.col{flex-direction:column}
+.fx-opts.col label,.fx-opts.col span{width:100%}
+.fx-clear{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:6px 10px 6px 8px;border:1px solid var(--line);background:#fff;color:var(--mute);font:600 13px var(--body);cursor:pointer;transition:color .2s,border-color .2s}
+.fx-clear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx-clear:hover{color:var(--navy);border-color:var(--navy)}
+.fx-opts.col label{flex:none}

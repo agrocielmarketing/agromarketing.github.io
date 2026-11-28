@@ -156,68 +156,15 @@
       </ul>
     </div>
 
-    <div class="ficha-card" data-ficha='{"endpoint": "", "kind": "imovel_refin"}'>
+    <div class="ficha-card" data-ficha='{"endpoint": "https://cielchat.onrender.com/api/site/solicitacao", "kind_by": {"aquisicao": "imovel_financiamento", "campo": "produto", "cgi": "imovel_refin", "iq": "imovel_refin", "iq_portabilidade": "imovel_refin"}, "preset": {"produto": "cgi"}}'>
       <div class="ficha-top">
-        <p class="ficha-etapa"><span data-fx-n>Etapa 1 de 5</span> · <b data-fx-tit>Seu imóvel</b></p>
+        <p class="ficha-etapa"><span data-fx-n>Etapa 1 de 5</span> · <b data-fx-tit>Seus dados</b></p>
         <div class="ficha-bar" aria-hidden="true"><i data-fx-bar style="width:20.0%"></i></div>
       </div>
       <form class="ficha-form" novalidate autocomplete="on">
         <input type="text" name="site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <datalist id="fx-marcas"></datalist>
-        <div class="fx-step" data-step="1" data-titulo="Seu imóvel">
-          <div class="fx-grid"><fieldset class="fx-field fx-radio" data-k="imovelEmNome" data-must="sim" data-must-msg="Para esta consulta o imóvel precisa estar registrado no seu nome. Se quiser, fale com a central para conhecer outras opções." data-req>
-  <legend>O imóvel está no seu nome?</legend>
-  <div class="fx-opts"><label><input type="radio" name="imovelEmNome" value="sim"><span>Sim</span></label><label><input type="radio" name="imovelEmNome" value="nao"><span>Não</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<fieldset class="fx-field fx-radio" data-k="imovelQuitado" data-req>
-  <legend>O imóvel já está quitado?</legend>
-  <div class="fx-opts"><label><input type="radio" name="imovelQuitado" value="sim"><span>Sim, está quitado</span></label><label><input type="radio" name="imovelQuitado" value="nao"><span>Não, ainda está financiado</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<fieldset class="fx-field fx-radio" data-k="escritura" data-req>
-  <legend>O imóvel tem escritura e matrícula em cartório?</legend>
-  <div class="fx-opts"><label><input type="radio" name="escritura" value="sim"><span>Sim</span></label><label><input type="radio" name="escritura" value="nao"><span>Não</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<fieldset class="fx-field fx-radio" data-k="tipoImovel" data-req>
-  <legend>Tipo de imóvel</legend>
-  <div class="fx-opts"><label><input type="radio" name="tipoImovel" value="casa"><span>Casa</span></label><label><input type="radio" name="tipoImovel" value="apartamento"><span>Apartamento</span></label><label><input type="radio" name="tipoImovel" value="terreno"><span>Terreno</span></label><label><input type="radio" name="tipoImovel" value="comercial"><span>Comercial</span></label></div>
-  <p class="fx-err" role="alert"></p>
-</fieldset>
-<div class="fx-field half" data-k="cidadeImovel" data-req>
-  <label for="fx-cidadeImovel">Cidade do imóvel</label>
-  <div class="fx-inp"><input id="fx-cidadeImovel" name="cidadeImovel" type="text" inputmode="text" data-t="text" autocomplete="off" required></div>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="ufImovel" data-req>
-  <label for="fx-ufImovel">Estado do imóvel</label>
-  <select id="fx-ufImovel" name="ufImovel" required><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="valorImovel" data-req>
-  <label for="fx-valorImovel">Valor do imóvel</label>
-  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-valorImovel" name="valorImovel" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="saldoDevedor" data-show="imovelQuitado=nao" hidden>
-  <label for="fx-saldoDevedor">Quanto ainda falta pagar <small>(opcional)</small></label>
-  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-saldoDevedor" name="saldoDevedor" type="text" inputmode="numeric" data-t="money" autocomplete="off"></div>
-<small class="fx-hint">Opcional. Ajuda na análise.</small>  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="valorDesejado" data-req>
-  <label for="fx-valorDesejado">Quanto você precisa</label>
-  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-valorDesejado" name="valorDesejado" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
-  <p class="fx-err" role="alert"></p>
-</div>
-<div class="fx-field half" data-k="prazo">
-  <label for="fx-prazo">Prazo desejado <small>(opcional)</small></label>
-  <select id="fx-prazo" name="prazo"><option value="">Selecione</option><option value="60">60 meses (5 anos)</option><option value="120">120 meses (10 anos)</option><option value="180">180 meses (15 anos)</option><option value="240">240 meses (20 anos)</option></select>
-  <p class="fx-err" role="alert"></p>
-</div>
-</div>
-        </div>
-        <div class="fx-step" data-step="2" data-titulo="Seus dados" hidden>
+        <div class="fx-step" data-step="1" data-titulo="Seus dados">
           <div class="fx-grid"><div class="fx-field" data-k="nome" data-req>
   <label for="fx-nome">Nome completo</label>
   <div class="fx-inp"><input id="fx-nome" name="nome" type="text" inputmode="text" data-t="text" autocomplete="name" placeholder="Como está no documento" required></div>
@@ -238,19 +185,24 @@
   <div class="fx-inp"><input id="fx-nascimento" name="nascimento" type="text" inputmode="numeric" data-t="date" autocomplete="bday" placeholder="dd/mm/aaaa" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
+<div class="fx-field" data-k="pai">
+  <label for="fx-pai">Nome do pai <small>(opcional)</small></label>
+  <div class="fx-inp"><input id="fx-pai" name="pai" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Se constar no documento"></div>
+  <p class="fx-err" role="alert"></p>
+</div>
 <div class="fx-field" data-k="mae" data-req>
   <label for="fx-mae">Nome da mãe</label>
   <div class="fx-inp"><input id="fx-mae" name="mae" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Nome completo da mãe" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
-<div class="fx-field half" data-k="estadoCivil" data-req>
-  <label for="fx-estadoCivil">Estado civil</label>
-  <select id="fx-estadoCivil" name="estadoCivil" required><option value="">Selecione</option><option value="solteiro">Solteiro(a)</option><option value="casado">Casado(a)</option><option value="uniao_estavel">União estável</option><option value="divorciado">Divorciado(a)</option><option value="viuvo">Viúvo(a)</option></select>
-  <p class="fx-err" role="alert"></p>
-</div>
 <div class="fx-field half" data-k="telefone" data-req>
   <label for="fx-telefone">WhatsApp com DDD</label>
   <div class="fx-inp"><input id="fx-telefone" name="telefone" type="tel" inputmode="tel" data-t="tel" autocomplete="tel-national" placeholder="(91) 99999-9999" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="telefone2">
+  <label for="fx-telefone2">Outro telefone <small>(opcional)</small></label>
+  <div class="fx-inp"><input id="fx-telefone2" name="telefone2" type="tel" inputmode="tel" data-t="tel" autocomplete="off" placeholder="(91) 99999-9999"></div>
   <p class="fx-err" role="alert"></p>
 </div>
 <div class="fx-field half" data-k="email" data-req>
@@ -260,11 +212,11 @@
 </div>
 </div>
         </div>
-        <div class="fx-step" data-step="3" data-titulo="Endereço" hidden>
+        <div class="fx-step" data-step="2" data-titulo="Endereço do imóvel" hidden>
           <div class="fx-grid"><div class="fx-field half" data-k="cep" data-req>
-  <label for="fx-cep">CEP</label>
+  <label for="fx-cep">CEP do imóvel</label>
   <div class="fx-inp"><input id="fx-cep" name="cep" type="text" inputmode="numeric" data-t="cep" autocomplete="postal-code" placeholder="00000-000" required></div>
-<small class="fx-hint">Preenchemos o endereço para você.</small>  <p class="fx-err" role="alert"></p>
+<small class="fx-hint">Preenchemos o endereço do imóvel para você.</small>  <p class="fx-err" role="alert"></p>
 </div>
 <div class="fx-field" data-k="endereco" data-req>
   <label for="fx-endereco">Rua / avenida</label>
@@ -298,10 +250,15 @@
 </div>
 </div>
         </div>
-        <div class="fx-step" data-step="4" data-titulo="Trabalho e renda" hidden>
+        <div class="fx-step" data-step="3" data-titulo="Trabalho e renda" hidden>
           <div class="fx-grid"><div class="fx-field half" data-k="profissao" data-req>
   <label for="fx-profissao">Profissão</label>
   <div class="fx-inp"><input id="fx-profissao" name="profissao" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: professora, autônomo, aposentado" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="renda" data-req>
+  <label for="fx-renda">Renda comprovada</label>
+  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-renda" name="renda" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
   <p class="fx-err" role="alert"></p>
 </div>
 <div class="fx-field half" data-k="empresa">
@@ -309,21 +266,69 @@
   <div class="fx-inp"><input id="fx-empresa" name="empresa" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Opcional para autônomos"></div>
   <p class="fx-err" role="alert"></p>
 </div>
-<div class="fx-field half" data-k="renda" data-req>
-  <label for="fx-renda">Renda mensal</label>
-  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-renda" name="renda" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
+<div class="fx-field half" data-k="estadoCivil" data-req>
+  <label for="fx-estadoCivil">Estado civil</label>
+  <select id="fx-estadoCivil" name="estadoCivil" required><option value="">Selecione</option><option value="solteiro">Solteiro(a)</option><option value="casado">Casado(a)</option><option value="uniao_estavel">União estável</option><option value="divorciado">Divorciado(a)</option><option value="viuvo">Viúvo(a)</option></select>
   <p class="fx-err" role="alert"></p>
 </div>
-<div class="fx-field half" data-k="matricula">
-  <label for="fx-matricula">Matrícula do benefício <small>(opcional)</small></label>
-  <div class="fx-inp"><input id="fx-matricula" name="matricula" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Só para aposentados e pensionistas"></div>
+<div class="fx-field half" data-k="rendaConjuge" data-show="estadoCivil=casado|uniao_estavel" hidden>
+  <label for="fx-rendaConjuge">Renda do cônjuge <small>(opcional)</small></label>
+  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-rendaConjuge" name="rendaConjuge" type="text" inputmode="numeric" data-t="money" autocomplete="off"></div>
   <p class="fx-err" role="alert"></p>
 </div>
-<div class="fx-field" data-k="observacao">
-  <label for="fx-observacao">Quer contar mais alguma coisa? <small>(opcional)</small></label>
-  <textarea id="fx-observacao" name="observacao" rows="3" maxlength="600" placeholder="Opcional"></textarea>
+<div class="fx-field half" data-k="nascimentoConjuge" data-show="estadoCivil=casado|uniao_estavel" hidden>
+  <label for="fx-nascimentoConjuge">Nascimento do cônjuge <small>(opcional)</small></label>
+  <div class="fx-inp"><input id="fx-nascimentoConjuge" name="nascimentoConjuge" type="text" inputmode="numeric" data-t="date" autocomplete="off" placeholder="dd/mm/aaaa"></div>
   <p class="fx-err" role="alert"></p>
 </div>
+</div>
+        </div>
+        <div class="fx-step" data-step="4" data-titulo="Dados do imóvel" hidden>
+          <div class="fx-grid"><fieldset class="fx-field fx-radio" data-k="produto" data-req>
+  <legend>O que você precisa?</legend>
+  <div class="fx-opts col"><label><input type="radio" name="produto" value="aquisicao"><span>Comprar um imóvel (financiamento)</span></label><label><input type="radio" name="produto" value="cgi"><span>Crédito com meu imóvel quitado como garantia</span></label><label><input type="radio" name="produto" value="iq"><span>Crédito com meu imóvel ainda financiado</span></label><label><input type="radio" name="produto" value="iq_portabilidade"><span>Levar meu financiamento para outro banco (portabilidade)</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<fieldset class="fx-field fx-radio" data-k="tipoImovel" data-req>
+  <legend>Tipo de imóvel</legend>
+  <div class="fx-opts"><label><input type="radio" name="tipoImovel" value="casa"><span>Casa</span></label><label><input type="radio" name="tipoImovel" value="apartamento"><span>Apartamento</span></label><label><input type="radio" name="tipoImovel" value="terreno"><span>Terreno</span></label><label><input type="radio" name="tipoImovel" value="comercial"><span>Comercial</span></label></div>
+  <p class="fx-err" role="alert"></p>
+</fieldset>
+<div class="fx-field half" data-k="valorImovel" data-req>
+  <label for="fx-valorImovel">Valor do imóvel</label>
+  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-valorImovel" name="valorImovel" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="valorDesejado" data-req>
+  <label for="fx-valorDesejado">Valor do financiamento ou crédito</label>
+  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-valorDesejado" name="valorDesejado" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
+<small class="fx-hint">Quanto você quer pedir.</small>  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field" data-k="finalidade" data-show="produto=cgi" hidden>
+  <label for="fx-finalidade">Para que vai usar o crédito? <small>(opcional)</small></label>
+  <div class="fx-inp"><input id="fx-finalidade" name="finalidade" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: quitar dívidas, reforma, capital de giro"></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="saldoDevedor" data-show="produto=iq|iq_portabilidade" hidden data-req>
+  <label for="fx-saldoDevedor">Valor da dívida do imóvel</label>
+  <div class="fx-inp money"><span aria-hidden="true">R$</span><input id="fx-saldoDevedor" name="saldoDevedor" type="text" inputmode="numeric" data-t="money" autocomplete="off" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="instituicaoDevedora" data-show="produto=iq|iq_portabilidade" hidden data-req>
+  <label for="fx-instituicaoDevedora">Com qual banco é a dívida?</label>
+  <div class="fx-inp"><input id="fx-instituicaoDevedora" name="instituicaoDevedora" type="text" inputmode="text" data-t="text" autocomplete="off" placeholder="Ex.: Caixa" required></div>
+  <p class="fx-err" role="alert"></p>
+</div>
+<div class="fx-field half" data-k="banco">
+  <label for="fx-banco">Em qual banco você tem conta? <small>(opcional)</small></label>
+  <select id="fx-banco" name="banco"><option value="">Selecione</option><option value="bb">Banco do Brasil</option><option value="caixa">Caixa</option><option value="itau">Itaú</option><option value="bradesco">Bradesco</option><option value="santander">Santander</option><option value="nubank">Nubank</option><option value="inter">Inter</option><option value="sicoob">Sicoob</option><option value="sicredi">Sicredi</option><option value="basa">Banco da Amazônia</option><option value="banpara">Banpará</option><option value="outro">Outro</option></select>
+  <p class="fx-err" role="alert"></p>
+</div>
+<fieldset class="fx-field fx-radio" data-k="tipoContaItau" data-show="banco=itau" hidden>
+  <legend>Qual o tipo da sua conta Itaú? <small>(opcional)</small></legend>
+  <div class="fx-opts"><label><input type="radio" name="tipoContaItau" value="personnalite"><span>Personnalité</span></label><label><input type="radio" name="tipoContaItau" value="uniclass2"><span>Uniclass</span></label><label><input type="radio" name="tipoContaItau" value="outra"><span>Outra</span></label></div>
+<button type="button" class="fx-clear" data-fx-clear hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 20H20M4.3 15.3l9.4-9.4a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L13.4 17.8a2 2 0 0 1-1.4.6H8.5a2 2 0 0 1-1.4-.6l-2.8-2.8a2 2 0 0 1 0-2.8zM9 10.6l5.4 5.4"/></svg>Limpar seleção</button>  <p class="fx-err" role="alert"></p>
+</fieldset>
 </div>
         </div>
         <div class="fx-step" data-step="5" data-titulo="Revisar e enviar" hidden>
