@@ -101,7 +101,7 @@
     </ul>
     <div class="header-cta">
       <button class="btn btn-line btn-sm" type="button" data-agendar="{{ s.name if s else '' }}">{{ ic('cal') }} Agendar</button>
-      <a class="btn btn-wa btn-sm" href="{{ WA }}{{ ('Olá! Vim pelo site da Agrociel e quero falar com a central de atendimento.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
+      <a class="btn btn-wa btn-sm" href="{{ WA }}{{ ('Olá! Vim pelo site e quero falar com a Agrociel.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Fale com a Agrociel</a>
     </div>
     <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer">{{ ic('menu') }}</button>
   </div>
@@ -121,7 +121,7 @@
     </details>
     <a class="d-link" href="{{ u('#sobre') }}" data-drawer-close>Sobre nós</a>
     <a class="d-link" href="{{ u('#onde-atendemos') }}" data-drawer-close>Onde atendemos</a>
-    <a class="btn btn-wa" href="{{ WA }}{{ ('Olá! Vim pelo site da Agrociel e quero falar com a central de atendimento.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
+    <a class="btn btn-wa" href="{{ WA }}{{ ('Olá! Vim pelo site e quero falar com a Agrociel.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Fale com a Agrociel</a>
     <button class="btn btn-navy" type="button" data-agendar="{{ s.name if s else '' }}" style="margin-top:10px">{{ ic('cal') }} Agendar atendimento</button>
   </div>
 </div>
@@ -200,14 +200,24 @@
   </div>
 </div>
 
+<aside class="convite" id="convite" aria-label="Convite para atendimento" hidden>
+  <button type="button" class="convite-x" aria-label="Fechar">{{ ic('x') }}</button>
+  <p class="convite-k"><i></i>Agrociel online agora</p>
+  <p class="convite-t">{% if s %}Dúvidas sobre {{ s.name }}?{% else %}Quer ajuda para escolher o serviço certo?{% endif %}</p>
+  <p class="convite-p">{% if s and s.ficha %}Simule agora pela ficha ou fale direto com a nossa equipe. Sem custo e sem compromisso.{% else %}Converse com a nossa equipe ou agende um atendimento. Sem custo e sem compromisso.{% endif %}</p>
+  <div class="convite-a">
+    <a class="btn btn-wa btn-sm" href="{{ WA }}{{ (s.wa_text if s else 'Olá! Vim pelo site e quero falar com a Agrociel.')|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Fale com a Agrociel agora</a>
+    {% if s and s.ficha %}<a class="btn btn-line btn-sm" href="#consulta" data-convite-go>{{ ic('file') }} {{ s.ficha.cta }}</a>{% else %}<button type="button" class="btn btn-line btn-sm" data-convite-agenda>{{ ic('cal') }} Agendar atendimento</button>{% endif %}
+  </div>
+</aside>
 <div class="fab">
-  <div class="fab-bubble" role="status"><button type="button" class="fab-x" aria-label="Fechar aviso">{{ ic('x') }}</button><b>Precisa de ajuda?</b><span>Fale agora com a nossa central pelo WhatsApp.</span></div>
+  <div class="fab-bubble" role="status"><button type="button" class="fab-x" aria-label="Fechar aviso">{{ ic('x') }}</button><b>Precisa de ajuda?</b><span>Fale agora com a Agrociel pelo WhatsApp.</span></div>
   <div class="fab-panel" id="fab-panel" hidden>
-    <p class="fab-head" data-status><i></i><span>Central online agora</span></p>
-    <a class="fab-opt" href="{{ WA }}{{ (s.wa_text if s else 'Olá! Vim pelo site da Agrociel e quero falar com a central de atendimento.')|urlencode }}" target="_blank" rel="noopener"><span class="fab-opt-ic">{{ waic() }}</span><span><b>Conversar no WhatsApp</b><small>Segunda a sábado, das 8h às 18h</small></span></a>
+    <p class="fab-head" data-status><i></i><span>Agrociel online agora</span></p>
+    <a class="fab-opt" href="{{ WA }}{{ (s.wa_text if s else 'Olá! Vim pelo site e quero falar com a Agrociel.')|urlencode }}" target="_blank" rel="noopener"><span class="fab-opt-ic">{{ waic() }}</span><span><b>Conversar no WhatsApp</b><small>Segunda a sábado, das 8h às 18h</small></span></a>
     <button type="button" class="fab-opt agenda"><span class="fab-opt-ic">{{ ic('cal') }}</span><span><b>Agendar um atendimento</b><small>Escolha o serviço e envie seus dados</small></span></button>
   </div>
-  <button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel" aria-label="Fale com a central de atendimento"><i class="fab-ring"></i><i class="fab-ring r2"></i>{{ waic() }}<span>Fale com a central</span></button>
+  <button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-panel" aria-label="Fale com a Agrociel"><i class="fab-ring"></i><i class="fab-ring r2"></i>{{ waic() }}<span>Fale com a Agrociel</span></button>
 </div>
 
 <script>window.AGROCIEL={service:{{ (s.name if s else '')|tojson }},services:{{ services_json|safe }}};</script>

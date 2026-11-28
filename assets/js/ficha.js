@@ -197,7 +197,7 @@
           Object.keys(j.campos).forEach(function (k) { var b = fieldOf(k); if (!b) return; show(b, j.campos[k]); var st = steps.indexOf(b.closest('.fx-step')); if (firstStep === null || st < firstStep) firstStep = st; });
           if (firstStep !== null && firstStep !== total - 1) { go(firstStep); return; }
         }
-        fail(esc(j.erro || 'Não foi possível enviar agora.') + ' Se precisar, fale com a central: <a href="tel:+5591993099267">(91) 99309-9267</a>.');
+        fail(esc(j.erro || 'Não foi possível enviar agora.') + ' Se precisar, fale com a Agrociel: <a href="tel:+5591993099267">(91) 99309-9267</a>.');
       })
       .catch(function () {
         clearTimeout(slow); clearTimeout(stop); busy(false); go(total - 1, false);

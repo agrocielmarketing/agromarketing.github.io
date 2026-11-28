@@ -30,7 +30,7 @@
     <div class="hero-actions">
       {% if s.ficha %}
       <a class="btn btn-yellow btn-cta" href="#consulta" data-fx-hero>{{ ic('file') }} <span>{{ s.ficha.cta }}<small>Preencha a ficha online</small></span> {{ ic('arrow') }}</a>
-      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
+      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Fale com a Agrociel</a>
       {% elif s.ficha_link %}
       <a class="btn btn-yellow" href="{{ u(s.ficha_link[0]) }}{{ s.ficha_link[1] }}">{{ ic('file') }} {{ s.ficha_link[2] }}</a>
       <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Quero informações</a>
@@ -146,7 +146,7 @@
     <div class="hero-actions">
       {% if s.ficha %}
       <a class="btn btn-yellow" href="#consulta">{{ ic('file') }} Solicite sua análise</a>
-      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
+      <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Fale com a Agrociel</a>
       {% else %}
       <a class="btn btn-yellow" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Iniciar conversa</a>
       <button class="btn btn-ghost" type="button" data-agendar="{{ s.name }}">{{ ic('cal') }} Agendar</button>
