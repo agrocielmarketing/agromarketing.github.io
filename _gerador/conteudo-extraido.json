@@ -1578,71 +1578,6 @@
    }
   },
   {
-   "slug": "seguro-de-carro-e-moto",
-   "path": "/servicos/seguro-de-carro-e-moto",
-   "name": "Seguro de Carro e Moto",
-   "group": "PROTEÇÃO E PLANEJAMENTO",
-   "area": "Para você",
-   "lead": "Cotação de proteção veicular securitária conforme perfil, veículo e coberturas oferecidas pelas seguradoras parceiras.",
-   "image": "assets/servicos/seguro-de-carro-e-moto.webp",
-   "audience": "Proprietários de carros e motos que desejam comparar proposta e coberturas antes de contratar.",
-   "panel_title": "Informação clara em cada etapa",
-   "panel_text": "A equipe começa entendendo sua necessidade e as informações que você já possui. Depois, explica o escopo do atendimento, as condições e o que depende de terceiros, órgãos ou instituições.",
-   "benefits": [
-    "Cotação conforme perfil",
-    "Orientação sobre coberturas e franquias",
-    "Apoio para compreender a proposta"
-   ],
-   "docs_note": "A lista exata é confirmada após o primeiro atendimento.",
-   "docs": [
-    "Documento pessoal e dados de contato",
-    "CRLV e informações do veículo",
-    "Dados de uso e perfil solicitados pela seguradora"
-   ],
-   "steps": [
-    {
-     "t": "Contato",
-     "p": "Você chama a Agrociel e informa o serviço de interesse."
-    },
-    {
-     "t": "Triagem",
-     "p": "A equipe entende o caso e orienta as informações iniciais."
-    },
-    {
-     "t": "Análise",
-     "p": "Documentos, condições e viabilidade são avaliados conforme o serviço."
-    },
-    {
-     "t": "Próximo passo",
-     "p": "Você recebe orientação e acompanhamento dentro do escopo informado."
-    }
-   ],
-   "faq": [
-    {
-     "q": "A cobertura é sempre pela Tabela FIPE?",
-     "a": "O critério e o percentual constam na proposta e na apólice; podem variar por produto."
-    },
-    {
-     "q": "Guincho está incluído?",
-     "a": "Depende da assistência contratada, seus limites e condições. Confirme na proposta."
-    },
-    {
-     "q": "Como pedir uma análise inicial?",
-     "a": "Clique no botão de WhatsApp. A mensagem já identifica este serviço, e a equipe orientará o que é seguro enviar no primeiro contato."
-    }
-   ],
-   "notice_title": "Informação importante",
-   "notice": "Coberturas, assistência, franquia, indenização e veículo reserva dependem da proposta e das condições da apólice.",
-   "consult_mode": "financeiro",
-   "meta": {
-    "title": "Seguro de Carro e Moto | Agrociel",
-    "description": "Cotação de proteção veicular securitária conforme perfil, veículo e coberturas oferecidas pelas seguradoras parceiras.",
-    "context": "financeiro",
-    "mode": "financeiro",
-    "service": "Seguro de Carro e Moto"
-   }
-  },
-  {
    "slug": "servicos-administrativos-rurais",
    "path": "/servicos/servicos-administrativos-rurais",
    "name": "Serviços Administrativos Rurais",
@@ -2172,12 +2107,6 @@
        "tag": "Crédito descomplicado",
        "title": "Crédito do Trabalhador — CLT",
        "text": "Atendimento para trabalhadores com carteira assinada consultarem modalidades disponíveis conforme vínculo e perfil."
-      },
-      {
-       "slug": "seguro-de-carro-e-moto",
-       "tag": "Proteção e planejamento",
-       "title": "Seguro de Carro e Moto",
-       "text": "Cotação de proteção veicular securitária conforme perfil, veículo e coberturas oferecidas pelas seguradoras parceiras."
       },
       {
        "slug": "seguro-de-carro",
