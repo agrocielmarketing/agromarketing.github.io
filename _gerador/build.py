@@ -87,7 +87,7 @@ for s in services:
     if s["slug"] in FX.FORMS:
         c = FX.FORMS[s["slug"]]
         cfg = {"endpoint": "" if PREVIA else FICHA_URL}  # na prévia o envio é simulado
-        for k in ("kind", "kind_by", "veiculo"):
+        for k in ("kind", "kind_by", "veiculo", "preset"):
             if c.get(k): cfg[k] = c[k]
         s["ficha"] = {"steps": FX.campos_do_form(s["slug"]), "cfg": cfg, "chamada": s.get("chamada") or c["titulo"], "seguro": s["slug"].startswith("seguro")}
     # páginas que levam para uma ficha

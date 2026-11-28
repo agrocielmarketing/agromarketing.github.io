@@ -61,6 +61,16 @@ F = {
     "vencimentoSeguro": dict(label="Vencimento do seguro atual", t="date", half=True, req=False, ph="dd/mm/aaaa", show="seguroAtual=sim"),
     "interesseSeguro": dict(label="Quer aproveitar e cotar o seguro do veículo?", t="radio", opts=SN, req=False),
     "observacao": dict(label="Quer contar mais alguma coisa?", t="textarea", req=False, ph="Opcional"),
+    # crédito imobiliário (igual à ficha de indicação dos parceiros)
+    "pai": dict(label="Nome do pai", t="text", req=False, ph="Se constar no documento"),
+    "telefone2": dict(label="Outro telefone", t="tel", half=True, req=False, ph="(91) 99999-9999"),
+    "rendaConjuge": dict(label="Renda do cônjuge", t="money", half=True, req=False, show="estadoCivil=casado|uniao_estavel"),
+    "nascimentoConjuge": dict(label="Nascimento do cônjuge", t="date", half=True, req=False, ph="dd/mm/aaaa", show="estadoCivil=casado|uniao_estavel"),
+    "produto": dict(label="O que você precisa?", t="radio", col=True, opts=[("aquisicao", "Comprar um imóvel (financiamento)"), ("cgi", "Crédito com meu imóvel quitado como garantia"), ("iq", "Crédito com meu imóvel ainda financiado"), ("iq_portabilidade", "Levar meu financiamento para outro banco (portabilidade)")]),
+    "finalidade": dict(label="Para que vai usar o crédito?", t="text", req=False, ph="Ex.: quitar dívidas, reforma, capital de giro", show="produto=cgi"),
+    "instituicaoDevedora": dict(label="Com qual banco é a dívida?", t="text", half=True, ph="Ex.: Caixa", show="produto=iq|iq_portabilidade"),
+    "banco": dict(label="Em qual banco você tem conta?", t="select", half=True, req=False, opts=[("bb", "Banco do Brasil"), ("caixa", "Caixa"), ("itau", "Itaú"), ("bradesco", "Bradesco"), ("santander", "Santander"), ("nubank", "Nubank"), ("inter", "Inter"), ("sicoob", "Sicoob"), ("sicredi", "Sicredi"), ("basa", "Banco da Amazônia"), ("banpara", "Banpará"), ("outro", "Outro")]),
+    "tipoContaItau": dict(label="Qual o tipo da sua conta Itaú?", t="radio", req=False, opts=[("personnalite", "Personnalité"), ("uniclass2", "Uniclass"), ("outra", "Outra")], show="banco=itau"),
 }
 
 def step(titulo, *campos):
@@ -71,6 +81,18 @@ ENDERECO = step("Endereço", "cep", "endereco", "numero", "complemento", "bairro
 RENDA = step("Trabalho e renda", "profissao", "empresa", "renda", "matricula")
 PESSOA_SEGURO = step("Seus dados", "nome", "cpf", "nascimento", "estadoCivil", "telefone", "email", "cep", "cidade", "uf")
 
+# Mesma ficha nas duas páginas de imóvel, na ordem da ficha de indicação: cliente, endereço do imóvel, renda, imóvel.
+IMOVEL_KIND = {"campo": "produto", "aquisicao": "imovel_financiamento", "cgi": "imovel_refin", "iq": "imovel_refin", "iq_portabilidade": "imovel_refin"}
+IMOVEL_STEPS = [
+    step("Seus dados", "nome", "cpf", "rg", "nascimento", "pai", "mae", "telefone", "telefone2", "email"),
+    step("Endereço do imóvel", "cep", "endereco", "numero", "complemento", "bairro", "cidade", "uf"),
+    step("Trabalho e renda", "profissao", "renda", "empresa", "estadoCivil", "rendaConjuge", "nascimentoConjuge"),
+    step("Dados do imóvel", "produto", "tipoImovel", "valorImovel", "valorDesejado", "finalidade", "saldoDevedor", "instituicaoDevedora", "banco", "tipoContaItau"),
+]
+IMOVEL_ROT = {"cep": ("CEP do imóvel", "Preenchemos o endereço do imóvel para você."), "renda": ("Renda comprovada", None), "tipoImovel": ("Tipo de imóvel", None),
+              "valorDesejado": ("Valor do financiamento ou crédito", "Quanto você quer pedir."), "saldoDevedor": ("Valor da dívida do imóvel", None),
+              "empresa": ("Empresa onde trabalha", None)}
+
 FORMS = {
     "financiamento-de-veiculos": {"kind": "veiculo_financiamento", "titulo": "Financiamento de veículo", "steps": [
         step("Seu veículo", "tipoVeiculo", "marca", "modelo", "ano", "placa", "valorVeiculo", "entrada", "prazo", "compraParticular"),
@@ -80,14 +102,8 @@ FORMS = {
         step("Seu veículo", "quitado", "emNome", "tipoVeiculo", "marca", "modelo", "ano", "placa", "fipe", "saldoDevedor", "valorDesejado", "prazo"),
         PESSOA, ENDERECO, dict(RENDA, campos=RENDA["campos"] + ["interesseSeguro", "observacao"])],
         "mostrar": {"saldoDevedor": "quitado=nao"}},
-    "financiamento-de-imoveis": {"kind": "imovel_financiamento", "titulo": "Financiamento de imóvel", "steps": [
-        step("Seu imóvel", "tipoImovel", "imovelNovo", "cidadeImovel", "ufImovel", "valorImovel", "entrada", "fgts", "prazo"),
-        PESSOA, ENDERECO, dict(RENDA, campos=RENDA["campos"] + ["observacao"])],
-        "prazos": [120, 180, 240, 300, 360, 420]},
-    "refinanciamento-de-imoveis": {"kind": "imovel_refin", "titulo": "Refinanciamento de imóvel", "steps": [
-        step("Seu imóvel", "imovelEmNome", "imovelQuitado", "escritura", "tipoImovel", "cidadeImovel", "ufImovel", "valorImovel", "saldoDevedor", "valorDesejado", "prazo"),
-        PESSOA, ENDERECO, dict(RENDA, campos=RENDA["campos"] + ["observacao"])],
-        "mostrar": {"saldoDevedor": "imovelQuitado=nao"}, "prazos": [60, 120, 180, 240]},
+    "financiamento-de-imoveis": {"kind_by": IMOVEL_KIND, "titulo": "Crédito imobiliário", "preset": {"produto": "aquisicao"}, "steps": IMOVEL_STEPS, "rotulos": IMOVEL_ROT},
+    "refinanciamento-de-imoveis": {"kind_by": IMOVEL_KIND, "titulo": "Crédito imobiliário", "preset": {"produto": "cgi"}, "steps": IMOVEL_STEPS, "rotulos": IMOVEL_ROT},
     "seguro-de-carro": {"kind": "seguro_auto", "titulo": "Cotação de seguro de carro", "veiculo": "carro", "steps": [
         step("Seu carro", "marca", "modelo", "ano", "placa", "usoVeiculo", "garagem", "condutorPrincipal", "condutorJovem", "seguroAtual", "vencimentoSeguro"),
         PESSOA_SEGURO, step("Para finalizar", "observacao")],
@@ -109,6 +125,11 @@ def campos_do_form(slug):
             f = dict(F[k]); f["k"] = k; f.setdefault("req", True); f.setdefault("half", False)
             if k in cfg.get("opcionais", []): f["req"] = False; f["ph"] = (f.get("ph", "") + " (opcional)").strip()
             if k in cfg.get("mostrar", {}): f["show"] = cfg["mostrar"][k]
+            if k in cfg.get("rotulos", {}):
+                lab, hint = cfg["rotulos"][k]; f["label"] = lab
+                if hint is not None: f["hint"] = hint
+            if k == "saldoDevedor" and cfg.get("kind_by") is IMOVEL_KIND: f.update(req=True, hint=None, show="produto=iq|iq_portabilidade")
+            if k == "tipoImovel" and cfg.get("kind_by") is IMOVEL_KIND: f["half"] = False
             if k == "prazo" and cfg.get("prazos"): f["opts"] = [(str(m), "%d meses (%d anos)" % (m, m // 12)) for m in cfg["prazos"]]
             if k == "marca": f["list"] = cfg.get("veiculo", "carro")
             if k == "garagem" and cfg.get("veiculo") == "moto": f["label"] = "Onde a moto fica guardada?"
