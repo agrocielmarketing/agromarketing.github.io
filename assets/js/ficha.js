@@ -10,6 +10,7 @@
   var btnBack = form.querySelector('[data-fx-back]');
   var alertBox = form.querySelector('[data-fx-alert]');
   var cur = 0;
+  var q = new URLSearchParams(location.search);
   var opened = Date.now();
   var MARCAS = {
     carro: 'Chevrolet Fiat Volkswagen Ford Toyota Hyundai Renault Honda Jeep Nissan Peugeot Citroën Mitsubishi Kia BYD Caoa Chery RAM'.split(' '),
@@ -223,7 +224,6 @@
   });
 
   /* ?tipo=egv abre a consulta com o veículo quitado */
-  var q = new URLSearchParams(location.search);
   if (q.get('tipo') === 'egv' && form.elements.quitado) { $$('input[name=quitado]').forEach(function (r) { r.checked = r.value === 'sim'; }); }
   if (q.get('tipo') === 'refin' && form.elements.quitado) { $$('input[name=quitado]').forEach(function (r) { r.checked = r.value === 'nao'; }); }
   /* respostas já marcadas conforme a página (ex.: financiamento já abre em "Comprar um imóvel") */
@@ -246,7 +246,7 @@
     io.observe(card); if (heroBtn) io.observe(heroBtn); else seen.hero = false;
   }
   /* link de campanha (…/#consulta): abre direto na ficha */
-  if (location.hash === '#consulta') {
+  if (location.hash === '#consulta' || q.has('ficha')) { /* ?ficha=1 funciona mesmo quando a Meta acrescenta parâmetros no fim do link */
     var abre = function () { card.scrollIntoView({ block: 'start' }); };
     if (document.readyState === 'complete') setTimeout(abre, 60); else window.addEventListener('load', function () { setTimeout(abre, 60); });
   }
