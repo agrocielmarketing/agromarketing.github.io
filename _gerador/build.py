@@ -89,7 +89,9 @@ for s in services:
         cfg = {"endpoint": "" if PREVIA else FICHA_URL}  # na prévia o envio é simulado
         for k in ("kind", "kind_by", "veiculo", "preset"):
             if c.get(k): cfg[k] = c[k]
-        s["ficha"] = {"steps": FX.campos_do_form(s["slug"]), "cfg": cfg, "chamada": s.get("chamada") or c["titulo"], "seguro": s["slug"].startswith("seguro")}
+        seguro = s["slug"].startswith("seguro")
+        s["ficha"] = {"steps": FX.campos_do_form(s["slug"]), "cfg": cfg, "chamada": s.get("chamada") or c["titulo"], "seguro": seguro,
+                      "cta": "Cote agora seu seguro" if seguro else "Simule agora"}
     # páginas que levam para uma ficha
     s["ficha_link"] = {"credito-com-garantia-de-veiculo": ("servicos/refinanciamento-de-veiculos/", "?tipo=egv", "Faça sua consulta com o veículo"),
                        "credito-com-garantia-de-imovel": ("servicos/refinanciamento-de-imoveis/", "", "Faça sua consulta com o imóvel"),

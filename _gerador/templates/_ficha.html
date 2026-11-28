@@ -6,6 +6,7 @@
 <fieldset class="fx-field fx-radio{{ ' half' if f.half }}" data-k="{{ f.k }}"{% if f.show %} data-show="{{ f.show }}" hidden{% endif %}{% if f.must %} data-must="{{ f.must }}" data-must-msg="{{ f.must_msg }}"{% endif %}{% if f.req %} data-req{% endif %}>
   <legend>{{ f.label }}{% if not f.req %} <small>(opcional)</small>{% endif %}</legend>
   <div class="fx-opts{{ ' col' if f.col }}">{% for v, l in f.opts %}<label><input type="radio" name="{{ f.k }}" value="{{ v }}"><span>{{ l }}</span></label>{% endfor %}</div>
+  {% if f.note %}{% set nv, nt = f.note.split('=', 1) %}<p class="fx-note" data-note-when="{{ nv }}" hidden>{{ ic('info') }}<span>{{ nt }}</span></p>{% endif %}
   {% if not f.req %}<button type="button" class="fx-clear" data-fx-clear hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 20H20M4.3 15.3l9.4-9.4a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L13.4 17.8a2 2 0 0 1-1.4.6H8.5a2 2 0 0 1-1.4-.6l-2.8-2.8a2 2 0 0 1 0-2.8zM9 10.6l5.4 5.4"/></svg>Limpar seleção</button>{% endif %}
   <p class="fx-err" role="alert"></p>
 </fieldset>
@@ -26,7 +27,7 @@
   {% elif f.t == 'textarea' %}
   <textarea id="{{ id }}" name="{{ f.k }}" rows="3" maxlength="600" placeholder="{{ f.ph or '' }}"></textarea>
   {% else %}
-  {% set it = {'cpf': ('text', 'numeric'), 'date': ('text', 'numeric'), 'cep': ('text', 'numeric'), 'money': ('text', 'numeric'), 'tel': ('tel', 'tel'), 'email': ('email', 'email'), 'plate': ('text', 'text')}.get(f.t, ('text', 'text')) %}
+  {% set it = {'int': ('text', 'numeric'), 'cpf': ('text', 'numeric'), 'date': ('text', 'numeric'), 'cep': ('text', 'numeric'), 'money': ('text', 'numeric'), 'tel': ('tel', 'tel'), 'email': ('email', 'email'), 'plate': ('text', 'text')}.get(f.t, ('text', 'text')) %}
   <div class="fx-inp{{ ' money' if f.t == 'money' }}">{% if f.t == 'money' %}<span aria-hidden="true">R$</span>{% endif %}<input id="{{ id }}" name="{{ f.k }}" type="{{ it[0] }}" inputmode="{{ it[1] }}" data-t="{{ f.t }}"{% if f.ac %} autocomplete="{{ f.ac }}"{% else %} autocomplete="off"{% endif %}{% if f.ph %} placeholder="{{ f.ph }}"{% endif %}{% if f.list %} list="fx-marcas"{% endif %}{% if f.t == 'plate' %} maxlength="8" style="text-transform:uppercase"{% endif %}{{ req }}></div>
   {% endif %}
   {% if f.hint %}<small class="fx-hint">{{ f.hint }}</small>{% endif %}
@@ -35,6 +36,7 @@
 {% endif %}
 {% endmacro %}
 
+<a class="ficha-sticky" href="#consulta" data-fx-sticky aria-hidden="true" tabindex="-1">{{ ic('file') }}<span><b>{{ ficha.cta }}</b><small>Preencha a ficha em 3 minutos</small></span>{{ ic('arrow') }}</a>
 <section class="sec ficha-sec" id="consulta" aria-labelledby="consulta-tit">
   <div class="wrap ficha-wrap">
     <div class="ficha-intro" data-rv>

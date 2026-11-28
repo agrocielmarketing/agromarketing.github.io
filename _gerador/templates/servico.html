@@ -29,7 +29,7 @@
     </div>
     <div class="hero-actions">
       {% if s.ficha %}
-      <a class="btn btn-yellow" href="#consulta">{{ ic('file') }} Faça sua consulta</a>
+      <a class="btn btn-yellow btn-cta" href="#consulta" data-fx-hero>{{ ic('file') }} <span>{{ s.ficha.cta }}<small>Preencha a ficha online</small></span> {{ ic('arrow') }}</a>
       <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Falar com a central</a>
       {% elif s.ficha_link %}
       <a class="btn btn-yellow" href="{{ u(s.ficha_link[0]) }}{{ s.ficha_link[1] }}#consulta">{{ ic('file') }} {{ s.ficha_link[2] }}</a>
@@ -103,7 +103,7 @@
         <h2>Fale sobre {{ s.name }}</h2>
         <p>{% if s.ficha %}Preencha a ficha nesta página: ela chega direto à central e um consultor fala com você.{% else %}A mensagem já vai identificada com este serviço. A central responde e informa os próximos passos.{% endif %}</p>
         {% if s.ficha %}
-        <a class="btn btn-yellow" href="#consulta">{{ ic('file') }} Faça sua consulta</a>
+        <a class="btn btn-yellow btn-cta" href="#consulta">{{ ic('file') }} {{ s.ficha.cta }}</a>
         <a class="btn btn-ghost" href="https://wa.me/5591993099267?text={{ s.wa_text|urlencode }}" target="_blank" rel="noopener">{{ waic() }} Conversar no WhatsApp</a>
         {% else %}
         {% if s.ficha_link %}<a class="btn btn-yellow" href="{{ u(s.ficha_link[0]) }}{{ s.ficha_link[1] }}#consulta">{{ ic('file') }} {{ s.ficha_link[2] }}</a>{% endif %}
