@@ -216,24 +216,31 @@
       fbtn.classList.remove('shake'); void fbtn.offsetWidth; fbtn.classList.add('shake');
     }, 12000);
 
-    /* Convite: um cartão pequeno no canto (não cobre a página), uma vez por visita. */
+    /* Convite: cartão pequeno no canto (não cobre a página). Funciona em celular, tablet, notebook e computador.
+       Aparece uma vez em cada página visitada (no máximo 3 por visita ao site), quando:
+       - o cliente está há 30 s na página e já leu quase tudo (rolou 80%), ou
+       - está há 60 s na página, mesmo sem rolar, ou
+       - no computador, leva o mouse para fechar a aba ou sair da página (depois de 10 s). */
     var conv = $('#convite');
     if (conv) {
-      var cdone = false; try { cdone = sessionStorage.getItem('agConvite') === '1'; } catch (_) {}
+      var ck = 'agConvite:' + location.pathname, cdone = false, total = 0;
+      try { cdone = sessionStorage.getItem(ck) === '1'; total = +(sessionStorage.getItem('agConviteN') || 0); } catch (_) {}
+      if (total >= 3) cdone = true;
       var closeC = function () { conv.classList.remove('on'); setTimeout(function () { conv.hidden = true; }, 350); };
+      /* no computador e no tablet deitado o cartão fica no canto e não tampa a ficha; no celular, espera a ficha sair da tela */
+      var calm = function () { return !panel.hidden || typing || d.hidden || (modal && modal.classList.contains('is-open')) || (fichaVis && innerWidth < 900); };
       var openC = function () {
-        if (cdone || quiet()) return;
-        cdone = true; try { sessionStorage.setItem('agConvite', '1'); } catch (_) {}
+        if (cdone || calm()) return;
+        cdone = true; try { sessionStorage.setItem(ck, '1'); sessionStorage.setItem('agConviteN', String(total + 1)); } catch (_) {}
         hideB(); conv.hidden = false; requestAnimationFrame(function () { conv.classList.add('on'); });
       };
-      /* só depois de 30 s na página E de o cliente ter lido quase tudo (80%); quem não rola a página vê aos 90 s */
       var leu = false;
-      var tenta = function () { if (!cdone && leu && Date.now() - t0 >= 30000) openC(); };
+      var tenta = function () { var t = Date.now() - t0; if (!cdone && ((leu && t >= 30000) || t >= 60000)) openC(); };
       window.addEventListener('scroll', function () {
         var h = d.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.8) { leu = true; tenta(); }
       }, { passive: true });
       setInterval(tenta, 2000);
-      setTimeout(openC, 90000);
+      d.addEventListener('mouseout', function (e) { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - t0 > 10000) openC(); });
       $('.convite-x', conv).addEventListener('click', closeC);
       conv.addEventListener('click', function (e) {
         if (e.target.closest('[data-convite-agenda]')) { closeC(); modalSet(true, CFG.service || ''); }
