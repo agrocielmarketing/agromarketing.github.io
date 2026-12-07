@@ -187,7 +187,8 @@ llms = ["# Agrociel Soluções Integradas", "",
         "> Empresa de serviços com matriz em Aurora do Pará (PA): soluções para o agronegócio em todo o Pará, assessoria previdenciária e soluções financeiras em todo o Brasil. Atendimento pelo WhatsApp (91) 99309-9267, de segunda a sábado, das 8h às 18h.", "",
         "- Endereço: Avenida Bernardo Sayão, 885, Centro, Aurora do Pará — PA, CEP 68658-000",
         "- Agronegócio: atuação próxima em %s; demais cidades do Pará atendidas; outros estados mediante análise." % ", ".join(CIDADES),
-        "- A Agrociel não é banco e não cobra pagamento antecipado para liberar crédito.", ""]
+        "- A Agrociel não é banco e não cobra pagamento antecipado para liberar crédito.",
+        "- Segurança: a Agrociel nunca pede senhas, códigos recebidos por SMS ou depósito antecipado, em nenhuma etapa do atendimento.", ""]
 for k, f in FRENTES.items():
     llms.append("## %s" % f["titulo"]); llms.append("")
     for s in frentes_svcs[k]: llms.append("- [%s](%s%s): %s" % (s["name"], SITE, s["url"], s["lead"]))
