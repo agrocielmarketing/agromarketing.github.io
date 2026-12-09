@@ -122,6 +122,26 @@ frentes_svcs = {k: [s for s in services if s["frente"] == k] for k in FRENTES}
 
 env = Environment(loader=FileSystemLoader(os.path.join(HERE, "templates")), autoescape=True, trim_blocks=True, lstrip_blocks=True)
 
+_PULA = ("script", "style", "title", "option", "textarea", "head", "select", "svg")
+_PALAVRA_HIFEN = re.compile(r"(?<![\w\-.@/])([0-9A-Za-zÀ-ÿ()]+(?:[-/.][0-9A-Za-zÀ-ÿ()]+)*-[0-9A-Za-zÀ-ÿ()]+(?:[-/.][0-9A-Za-zÀ-ÿ()]+)*)")
+
+
+def sem_quebra(html):
+    """Palavras com hífen (Saque-Aniversário, e-mail, 98274-8203, CNPJ) nunca se partem no fim da linha."""
+    out, pos, pula = [], 0, 0
+    for m in re.finditer(r"<(/?)([a-zA-Z0-9]+)[^>]*?(/?)>|<!--.*?-->", html, re.S):
+        texto = html[pos:m.start()]
+        out.append(texto if pula or "-" not in texto else _PALAVRA_HIFEN.sub(r'<span class="nw">\1</span>', texto))
+        out.append(m.group(0)); pos = m.end()
+        tag = (m.group(2) or "").lower()
+        if tag in _PULA and not m.group(3):
+            pula += -1 if m.group(1) else 1
+            pula = max(pula, 0)
+    texto = html[pos:]
+    out.append(texto if pula or "-" not in texto else _PALAVRA_HIFEN.sub(r'<span class="nw">\1</span>', texto))
+    return "".join(out)
+
+
 def render(tpl, out_rel, **ctx):
     depth = out_rel.count("/")
     rel = "../" * depth
@@ -137,7 +157,7 @@ def render(tpl, out_rel, **ctx):
     ctx.update(u=u, a=lambda p: rel + p, abs_url=lambda p="": SITE + p, frentes=FRENTES, frentes_svcs=frentes_svcs, services=services,
                cidades=CIDADES, topo=TOPO, previa=PREVIA, hoje=HOJE, out_rel=out_rel, ufs=FX.UFS, anos=FX.ANOS)
     path = os.path.join(ROOT, out_rel); os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
-    htmltxt = env.get_template(tpl).render(**ctx)
+    htmltxt = sem_quebra(env.get_template(tpl).render(**ctx))
     open(path, "w", encoding="utf-8").write(htmltxt)
     return out_rel
 

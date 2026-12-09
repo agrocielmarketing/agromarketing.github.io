@@ -20,7 +20,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--b
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font:inherit}
-h1,h2,h3,h4{overflow-wrap:break-word;font-family:var(--display);font-stretch:112%;line-height:1.05;margin:0;color:var(--navy);font-weight:800;letter-spacing:-.02em}
+h1,h2,h3,h4{overflow-wrap:normal;word-break:normal;-webkit-hyphens:manual;hyphens:manual;font-family:var(--display);font-stretch:112%;line-height:1.05;margin:0;color:var(--navy);font-weight:800;letter-spacing:-.02em}
 p{margin:0}
 .wrap{width:var(--wrap);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -79,7 +79,7 @@ p{margin:0}
 .brand img{width:132px;height:auto}
 .nav{display:flex;align-items:center;gap:6px;margin-left:12px}
 .nav>li{list-style:none;position:relative}
-.nav-link{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font-weight:650;font-size:15px;text-decoration:none;cursor:pointer;position:relative}
+.nav-link{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap;cursor:pointer;position:relative}
 .nav-link:after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav-link:hover:after,.nav-link[aria-expanded="true"]:after,.nav-link[aria-current="page"]:after{transform:scaleX(1)}
 .nav-link .chev{font-size:14px;transition:transform .25s}
@@ -315,7 +315,7 @@ p{margin:0}
 .page-hero{position:relative;background:var(--deep);color:#fff;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:52% 48%;min-height:clamp(440px,48vw,600px)}
 .page-hero-copy{position:relative;z-index:2;padding:clamp(48px,6vw,88px) 32px clamp(48px,6vw,80px) max(calc((100vw - 1240px)/2),24px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .page-hero-copy,.band .wrap{container-type:inline-size}
-.page-hero h1{color:#fff;font-size:min(clamp(40px,5.4vw,80px),calc(100cqi / (var(--lw,10) * .66)));line-height:.95;letter-spacing:-.035em;font-weight:850;font-stretch:116%;margin:16px 0 20px;max-width:680px;-webkit-hyphens:auto;hyphens:auto}
+.page-hero h1{color:#fff;font-size:min(clamp(40px,5.4vw,80px),calc(100cqi / (var(--lw,10) * .66)));line-height:.95;letter-spacing:-.035em;font-weight:850;font-stretch:116%;margin:16px 0 20px;max-width:680px;-webkit-hyphens:manual;hyphens:manual}
 .page-hero-lead{font-size:18px;color:rgba(255,255,255,.82);max-width:540px;margin-bottom:26px}
 .page-hero-img{position:relative;z-index:1;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
 .page-hero-img img{width:100%;height:100%;object-fit:cover}
@@ -675,3 +675,10 @@ p{margin:0}
 .convite-a .btn{width:100%;justify-content:center}
 @media (max-width:620px){.convite{left:12px;right:12px;bottom:96px;width:auto;padding:18px 18px 16px}.convite-t{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.fab-btn.shake,.convite-k i{animation:none}.convite{transition:none}}
+
+/* palavras com hífen não se partem; nada sai da tela no celular */
+.nw{white-space:nowrap}
+.svc>*{min-width:0}
+@media (max-width:620px){.btn{white-space:normal;text-align:center}}
+@media (max-width:420px){.aside-card h2{font-size:21px;font-stretch:100%}}
+@media (min-width:981px) and (max-width:1220px){.nav-link{padding:0 8px;font-size:14.5px}.nav{margin-left:6px;gap:2px}}
