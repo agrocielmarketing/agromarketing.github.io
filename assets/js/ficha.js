@@ -214,12 +214,11 @@
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { ok.focus({ preventScroll: true }); }, 400);
     if (window.gtag) window.gtag('event', 'generate_lead', { form: kind() });
-    /* Meta: Lead só aqui, depois do protocolo gerado pela central; nunca no clique nem na abertura da página */
-    var NOMES = { veiculo_financiamento: 'Financiamento de veiculos de particular', veiculo_refin: 'Refinanciamento de veiculos', veiculo_egv: 'Credito com garantia de veiculo',
-      imovel_financiamento: 'Financiamento de imoveis', imovel_refin: 'Refinanciamento de imoveis', seguro_auto: 'Seguro de carro', seguro_moto: 'Seguro de moto' };
-    if (window.fbq && prot && /^AG-\d{6}-[A-Z0-9]{4}$/.test(prot) && !sent[prot]) {
+    /* Meta: evento Lead só na ficha de Financiamento de Veículos, depois do protocolo gerado pela central;
+       nunca no clique nem na abertura da página. As outras fichas não disparam evento. */
+    if (window.fbq && kind() === 'veiculo_financiamento' && prot && /^AG-\d{6}-[A-Z0-9]{4}$/.test(prot) && !sent[prot]) {
       sent[prot] = 1;
-      window.fbq('track', 'Lead', { content_name: NOMES[kind()] || kind(), content_category: kind() }, { eventID: prot });
+      window.fbq('track', 'Lead', { content_name: 'Financiamento de veiculos de particular' }, { eventID: prot });
     }
   }
 

@@ -177,7 +177,6 @@
         '\nServiço: ' + form.servico.value + (form.melhor.value ? '\nMelhor horário: ' + form.melhor.value : '');
       window.open(wa(msg), '_blank', 'noopener');
       sendToCrm({ nome: form.nome.value.trim(), telefone: form.telefone.value, cidade: form.cidade.value.trim(), servico: form.servico.value, melhor: form.melhor.value, site: form.site.value, t: form.t.value });
-      if (window.fbq) window.fbq('track', 'Schedule', { content_name: form.servico.value });
       modalSet(false); form.reset();
     });
   }
@@ -263,9 +262,4 @@
       ck.hidden = true; d.documentElement.classList.remove('ck-open');
     });
   }
-  /* Meta: clique para falar no WhatsApp conta como "Contact" (não é lead) */
-  d.addEventListener('click', function (e) {
-    var l = e.target.closest && e.target.closest('a[href*="wa.me/"]');
-    if (l && window.fbq) window.fbq('track', 'Contact');
-  });
 })();
