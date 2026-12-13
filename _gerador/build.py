@@ -9,6 +9,9 @@ import formularios as FX
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 PREVIA = "--previa" in sys.argv
+import hashlib
+VERSAO = hashlib.md5(b"".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", f), "rb").read() for f in ("assets/css/site.css", "assets/js/site.js", "assets/js/ficha.js"))).hexdigest()[:8]
+PIXEL = "" if PREVIA else open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pixel.html"), encoding="utf-8").read()
 SITE = "https://www.agrociel.com.br/"
 FICHA_URL = "https://cielchat.onrender.com/api/site/solicitacao"
 HOJE = datetime.date.today().isoformat()
@@ -154,7 +157,7 @@ def render(tpl, out_rel, **ctx):
         if PREVIA and (path.endswith("/")): path += "index.html"
         return rel + path + frag
     ctx["services_json"] = json.dumps([{"name": x["name"], "area": FRENTES[x["frente"]]["nome"], "url": u(x["url"]), "keys": x["keys"]} for x in services], ensure_ascii=False).replace("</", "<\\/")
-    ctx.update(u=u, a=lambda p: rel + p, abs_url=lambda p="": SITE + p, frentes=FRENTES, frentes_svcs=frentes_svcs, services=services,
+    ctx.update(u=u, a=lambda p: rel + p + (("?v=" + VERSAO) if p.endswith((".css", ".js")) else ""), abs_url=lambda p="": SITE + p, frentes=FRENTES, frentes_svcs=frentes_svcs, services=services,
                cidades=CIDADES, topo=TOPO, previa=PREVIA, hoje=HOJE, out_rel=out_rel, ufs=FX.UFS, anos=FX.ANOS)
     path = os.path.join(ROOT, out_rel); os.makedirs(os.path.dirname(path) or ROOT, exist_ok=True)
     htmltxt = sem_quebra(env.get_template(tpl).render(**ctx))
@@ -191,7 +194,7 @@ render("404.html", "404.html", page="404", canonical=None)
 os.makedirs(os.path.join(ROOT, "servicos/seguro-de-carro-e-moto"), exist_ok=True)
 open(os.path.join(ROOT, "servicos/seguro-de-carro-e-moto/index.html"), "w", encoding="utf-8").write(
     '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Seguro de Carro | Agrociel</title>'
-    '<meta name="robots" content="noindex,follow"><link rel="canonical" href="%sservicos/seguro-de-carro/">'
+    '<meta name="robots" content="noindex,follow">' + PIXEL + '<link rel="canonical" href="%sservicos/seguro-de-carro/">'
     '<meta http-equiv="refresh" content="0; url=../seguro-de-carro/%s"></head><body>'
     '<p>Esta página mudou. <a href="../seguro-de-carro/%s">Seguro de carro</a> · <a href="../seguro-de-moto/%s">Seguro de moto</a></p>'
     '<script>location.replace("../seguro-de-carro/%s")</script></body></html>\n' % ((SITE,) + ("index.html" if PREVIA else "",) * 4))
@@ -215,3 +218,11 @@ for k, f in FRENTES.items():
     llms.append("")
 open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms))
 print("geradas %d páginas%s" % (len(pages) + 1, " (prévia)" if PREVIA else ""))
+
+# Política de privacidade e termos (feitas à mão): mesmo pixel no <head>
+for _f in ("politica-de-privacidade.html", "termos-de-servico.html"):
+    _p = os.path.join(ROOT, _f); _h = open(_p, encoding="utf-8").read()
+    _i, _j = _h.find("<!-- Meta Pixel"), _h.find("<!-- fim Meta Pixel -->")
+    if _i >= 0: _h = _h[:_i] + _h[_j + len("<!-- fim Meta Pixel -->\n"):]
+    if PIXEL: _h = _h.replace("</head>", PIXEL + "</head>", 1)
+    open(_p, "w", encoding="utf-8").write(_h)
