@@ -26,7 +26,13 @@
 /* endereços antigos (#/servicos/...) levam para as páginas novas */
 (function(){var h=location.hash;if(h.indexOf('#/')!==0)return;var p=h.slice(2).split('#')[0].replace(/\/$/,'');var m={'para-voce':'para-voce/','agronegocio':'agronegocio/','politica-de-privacidade':'politica-de-privacidade.html','termos-de-servico':'termos-de-servico.html'};var dest=m[p]||(p.indexOf('servicos/')===0?p+'/':'');if(dest!==undefined){if(dest.slice(-1)==='/'&&false)dest+='index.html';location.replace(dest||'./');}})();
 </script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+<!-- Meta Pixel (Agrociel Event Data). Só envia dados depois que o visitante aceita os cookies. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){var ok=null;try{ok=localStorage.getItem('agCookies');}catch(_){}fbq('consent',ok==='sim'?'grant':'revoke');})();
+fbq('init','1537772487940719');
+fbq('track','PageView');
+</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":["Organization","ProfessionalService"],"@id":"https://www.agrociel.com.br/#organizacao","name":"Agrociel Soluções Integradas","url":"https://www.agrociel.com.br/","logo":"https://www.agrociel.com.br/assets/brand/agrociel-logo-color.png","image":"https://www.agrociel.com.br/assets/hero-equipe-agrociel.webp","taxID":"60.317.151/0001-08","email":"agrociel.adm@gmail.com","telephone":"+55 91 99309-9267",
 "address":{"@type":"PostalAddress","streetAddress":"Avenida Bernardo Sayão, 885, Centro","addressLocality":"Aurora do Pará","addressRegion":"PA","postalCode":"68658-000","addressCountry":"BR"},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"18:00"}],
@@ -383,6 +389,10 @@
   </div>
 </div>
 
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você escolhe. <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+  <div class="ck-a"><button type="button" class="btn btn-line btn-sm" data-ck="nao">Recusar</button><button type="button" class="btn btn-navy btn-sm" data-ck="sim">Aceitar</button></div>
+</div>
 <aside class="convite" id="convite" aria-label="Convite para atendimento" hidden>
   <button type="button" class="convite-x" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
   <p class="convite-k"><i></i>Atendimento Agrociel</p>

@@ -21,7 +21,13 @@
 <link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+<!-- Meta Pixel (Agrociel Event Data). Só envia dados depois que o visitante aceita os cookies. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(){var ok=null;try{ok=localStorage.getItem('agCookies');}catch(_){}fbq('consent',ok==='sim'?'grant':'revoke');})();
+fbq('init','1537772487940719');
+fbq('track','PageView');
+</script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Service","@id":"https://www.agrociel.com.br/servicos/servicos-administrativos-rurais/#servico","name":"Servi\u00e7os Administrativos Rurais","serviceType":"Servi\u00e7os Administrativos Rurais","description":"Organiza\u00e7\u00e3o e apoio em rotinas cadastrais e documentais ligadas \u00e0 propriedade e \u00e0 atividade rural.","url":"https://www.agrociel.com.br/servicos/servicos-administrativos-rurais/","image":"https://www.agrociel.com.br/assets/servicos/servicos-administrativos-rurais.webp",
 "provider":{"@type":"Organization","@id":"https://www.agrociel.com.br/#organizacao","name":"Agrociel Soluções Integradas","url":"https://www.agrociel.com.br/"},
 "areaServed":[{"@type":"State","name":"Pará"},{"@type":"City","name":"Aurora do Par\u00e1, PA"},{"@type":"City","name":"M\u00e3e do Rio, PA"},{"@type":"City","name":"Capit\u00e3o Po\u00e7o, PA"},{"@type":"City","name":"Ipixuna do Par\u00e1, PA"},{"@type":"City","name":"Paragominas, PA"}],
@@ -308,6 +314,10 @@
   </div>
 </div>
 
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para medir as visitas e melhorar nossos anúncios. Você escolhe. <a href="../../politica-de-privacidade.html">Política de privacidade</a></p>
+  <div class="ck-a"><button type="button" class="btn btn-line btn-sm" data-ck="nao">Recusar</button><button type="button" class="btn btn-navy btn-sm" data-ck="sim">Aceitar</button></div>
+</div>
 <aside class="convite" id="convite" aria-label="Convite para atendimento" hidden>
   <button type="button" class="convite-x" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
   <p class="convite-k"><i></i>Atendimento Agrociel</p>

@@ -682,3 +682,13 @@ p{margin:0}
 @media (max-width:620px){.btn{white-space:normal;text-align:center}}
 @media (max-width:420px){.aside-card h2{font-size:21px;font-stretch:100%}}
 @media (min-width:981px) and (max-width:1220px){.nav-link{padding:0 8px;font-size:14.5px}.nav{margin-left:6px;gap:2px}}
+
+/* aviso de cookies */
+.ck{position:fixed;left:20px;bottom:20px;z-index:96;width:min(440px,calc(100vw - 40px));background:#fff;border-top:4px solid var(--navy);box-shadow:0 20px 50px rgba(3,26,71,.25);padding:16px 18px;display:grid;gap:12px}
+.ck[hidden]{display:none}
+.ck p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.ck a{color:var(--navy);font-weight:700}
+.ck-a{display:flex;gap:8px;justify-content:flex-end}
+.ck-a .btn{min-height:40px;padding:8px 18px}
+html.ck-open .convite{display:none}
+@media (max-width:620px){.ck{left:12px;right:12px;bottom:12px;width:auto}html.ck-open .fab{bottom:176px}}

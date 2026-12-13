@@ -204,6 +204,7 @@
         fail('Não conseguimos enviar agora. Confira sua internet e toque em <b>Enviar solicitação</b> de novo. Seus dados continuam preenchidos.');
       });
   }
+  var sent = {};
   function done(prot) {
     form.reset(); form.hidden = true;
     card.querySelector('.ficha-top').hidden = true;
@@ -213,6 +214,13 @@
     card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { ok.focus({ preventScroll: true }); }, 400);
     if (window.gtag) window.gtag('event', 'generate_lead', { form: kind() });
+    /* Meta: Lead só aqui, depois do protocolo gerado pela central; nunca no clique nem na abertura da página */
+    var NOMES = { veiculo_financiamento: 'Financiamento de veiculos de particular', veiculo_refin: 'Refinanciamento de veiculos', veiculo_egv: 'Credito com garantia de veiculo',
+      imovel_financiamento: 'Financiamento de imoveis', imovel_refin: 'Refinanciamento de imoveis', seguro_auto: 'Seguro de carro', seguro_moto: 'Seguro de moto' };
+    if (window.fbq && prot && /^AG-\d{6}-[A-Z0-9]{4}$/.test(prot) && !sent[prot]) {
+      sent[prot] = 1;
+      window.fbq('track', 'Lead', { content_name: NOMES[kind()] || kind(), content_category: kind() }, { eventID: prot });
+    }
   }
 
   form.addEventListener('submit', function (e) {
