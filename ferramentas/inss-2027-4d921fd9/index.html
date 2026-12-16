@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aumento do INSS 2027 · Agrociel</title>
+<meta name="claude:search" content="Calculadora da Agrociel que estima quanto o reajuste do INSS de 2027 abre de margem consignável para um aposentado, pensionista ou BPC/LOAS e quanto isso libera de empréstimo. Calcula um cliente ou uma planilha inteira, mostra a conta linha a linha e prepara a mensagem de WhatsApp. Visual verde e amarelo, simulador de margem consignado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#08130d);--card:light-dark(#fff,#0f1f16);--ink:light-dark(#0f1d15,#e8f0eb);--mut:light-dark(#5b6b61,#9db0a4);--line:light-dark(#dfe6e1,#22362a);--g:#0b5d3b;--g2:light-dark(#0b5d3b,#3fbf7f);--y:#f5c518;--ys:light-dark(#fff7d6,#2a2610);--red:light-dark(#b42318,#ff8a80);--field:light-dark(#fff,#0b1811)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--field);min-height:44px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--g2);background:transparent;color:var(--g2);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px}
+.btn.p{background:var(--g);border-color:var(--g);color:#fff}.btn.y{background:var(--y);border-color:var(--y);color:#1a1500}
+.btn svg{width:18px;height:18px;flex:none}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff;padding:26px 0 70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.brand i{width:34px;height:34px;border-radius:4px;background:var(--y);display:grid;place-items:center;color:var(--g)}
+.brand i svg{width:20px;height:20px}
+.brand small{display:block;font-weight:500;opacity:.8;font-size:13px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:22px 0 8px;font-weight:800}
+.sub{margin:0;max-width:60ch;opacity:.9}
+</style>
+<header><div class="wrap">
+  <div class="brand"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></i><span>Agrociel<small>Soluções financeiras</small></span></div>
+  <h1>Margem do reajuste 2027</h1>
+  <p class="sub">Coloque o benefício do cliente e veja a margem nova que o aumento do INSS abre e quanto ela libera.</p>
+</div></header>
+
+<style>
+main{margin-top:-46px;padding-bottom:40px}
+.aviso{background:var(--ys);border:1px solid var(--y);border-radius:4px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.aviso b{color:light-dark(#6b5200,#f5c518)}
+details.sm summary{cursor:pointer;font-weight:700;color:var(--g2);font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:4px}
+details.sm summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+details.sm[open] summary::after{transform:rotate(-135deg)}
+details.sm p,details.sm ul{font-size:14px;color:var(--mut);margin:8px 0 0}
+.tabs{display:flex;gap:6px;margin:18px 0 14px}
+.tab{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-weight:700;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:20px}
+.card h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+</style>
+<main class="wrap">
+  <div class="aviso" id="aviso">
+    <div><b>Projeção.</b> Salário mínimo de <span id="avMin">R$ 1.741,00</span> e reajuste de <span id="avPct">4,93%</span> para quem recebe acima do mínimo (proposta de Orçamento 2027).
+    <details class="sm"><summary>Saiba mais</summary><p>O mínimo oficial sai por decreto no fim de dezembro e o percentual de quem recebe acima sai em janeiro. Quando saírem, troque os números em "Parâmetros da conta".</p></details></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="v1">Um cliente</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="v2">Lista de clientes</button>
+  </div>
+
+  <section id="v1" role="tabpanel" aria-labelledby="t1">
+  <style>
+  .res-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .kpi{background:var(--card);padding:16px}
+  .kpi span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+  .kpi strong{display:block;font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:800}
+  .kpi em{font-style:normal;font-size:13px;color:var(--mut)}
+  .kpi.hl{background:var(--g);color:#fff}.kpi.hl span,.kpi.hl em{color:#d5eadf}
+  .kpi.hy{background:var(--y);color:#1a1500}.kpi.hy span,.kpi.hy em{color:#5a4a00}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-size:13px;color:var(--mut);font-weight:700}
+  .note{font-size:14px;border-left:3px solid var(--y);padding:8px 12px;background:var(--ys);margin:12px 0 0;border-radius:0 4px 4px 0}
+  .note.bad{border-color:var(--red)}
+  .empty{color:var(--mut);text-align:center;padding:50px 10px}
+  .empty svg{width:42px;height:42px;color:var(--g2);opacity:.6}
+  .msg textarea{min-height:120px;resize:vertical}
+  </style>
+  <div class="grid">
+    <form class="card" id="f1" novalidate>
+      <h2>Dados do cliente</h2>
+      <div class="two">
+        <div><label for="nome">Nome</label><input id="nome" autocomplete="off" placeholder="Opcional"></div>
+        <div><label for="tel">WhatsApp</label><input id="tel" inputmode="tel" autocomplete="off" placeholder="Opcional"></div>
+      </div>
+      <label for="tipo">Tipo de benefício</label>
+      <select id="tipo"><option value="c">Aposentadoria ou pensão</option><option value="b">BPC / LOAS (espécies 87 e 88)</option></select>
+      <div class="two" id="rowBen">
+        <div><label for="ben">Benefício bruto (R$)</label><input id="ben" inputmode="decimal" value="1.621,00"></div>
+        <div><label for="idade">Idade em jan/2027</label><input id="idade" inputmode="numeric" placeholder="Ex.: 67"></div>
+      </div>
+      <details class="sm" style="margin-top:12px"><summary>Dependentes e pensão alimentícia</summary>
+        <div class="two">
+          <div><label for="deps">Dependentes</label><input id="deps" inputmode="numeric" value="0"></div>
+          <div><label for="pens">Pensão alimentícia (R$)</label><input id="pens" inputmode="decimal" value="0"></div>
+        </div>
+        <p>Dependente só muda a conta de quem paga imposto de renda. A pensão alimentícia sai da base da margem.</p>
+      </details>
+      <div class="acts"><button class="btn p" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg>Calcular</button><button class="btn" type="reset" id="limpa">Limpar</button></div>
+    </form>
+
+    <div class="card" id="out1">
+      <div class="empty" id="vazio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><p>Preencha o benefício e toque em <b>Calcular</b>.</p></div>
+      <div id="res" hidden>
+        <div class="res-top">
+          <div class="kpi hl"><span>Margem nova</span><strong id="kNova"></strong><em>parcela que o reajuste abre</em></div>
+          <div class="kpi hy"><span>Libera em torno de</span><strong id="kLib"></strong><em id="kLibSub"></em></div>
+          <div class="kpi"><span>Benefício em 2027</span><strong id="kBen"></strong><em>projeção</em></div>
+          <div class="kpi"><span>Reajuste</span><strong id="kPct"></strong><em>projeção</em></div>
+        </div>
+        <div id="notas"></div>
+        <div class="scroll" style="margin-top:14px"><table id="tab"></table></div>
+        <details class="sm" style="margin-top:10px"><summary>Saiba mais</summary><p>Conta de quem está com a margem em dia. Se a margem do extrato estiver negativa, o aumento cobre primeiro o negativo. O valor liberado é arredondado para baixo, de R$ 10 em R$ 10. O valor real depende do extrato do cliente e da simulação do banco parceiro.</p></details>
+        <div class="msg" style="margin-top:18px">
+          <label for="txt">Mensagem para o cliente</label>
+          <textarea id="txt"></textarea>
+          <p class="hint">Use {nome} e {valor}. O texto que você editar fica salvo neste aparelho.</p>
+          <div class="acts">
+            <button class="btn p" type="button" id="cp1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>Copiar mensagem</span></button>
+            <a class="btn y" id="wa1" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Abrir no WhatsApp</a>
+            <button class="btn" type="button" id="rstMsg">Texto padrão</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <section id="v2" role="tabpanel" aria-labelledby="t2" hidden>
+  <style>
+  .drop{border:2px dashed var(--line);border-radius:4px;padding:26px;text-align:center;background:var(--card);cursor:pointer}
+  .drop.on{border-color:var(--g2);background:var(--ys)}
+  .drop svg{width:38px;height:38px;color:var(--g2)}
+  .drop input{position:absolute;width:1px;height:1px;opacity:0}
+  .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+  @media(max-width:560px){.sum{grid-template-columns:minmax(0,1fr)}}
+  .sum div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+  .sum span{font-size:13px;color:var(--mut);font-weight:600}.sum b{display:block;font-size:24px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .bar input[type=search]{flex:1 1 220px;width:auto}
+  .chk{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin:0}
+  .chk input{width:20px;height:20px;min-height:0}
+  .ic{width:40px;height:40px;min-height:40px;padding:0;justify-content:center}
+  .done td{opacity:.55}
+  #lt td:last-child{white-space:nowrap}
+  .tag{font-size:12px;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--ys);color:light-dark(#6b5200,#f5c518)}
+  </style>
+  <div class="card">
+    <h2>Planilha de clientes</h2>
+    <label class="drop" id="drop" for="arq">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <div><b>Escolher planilha</b> ou arrastar até aqui</div>
+      <div class="hint">Excel (.xlsx) ou CSV. A leitura é feita só neste aparelho: nada é enviado.</div>
+      <input type="file" id="arq" accept=".xlsx,.xls,.csv,.txt">
+    </label>
+    <details class="sm" style="margin-top:12px"><summary>Saiba mais</summary>
+      <ul><li>Colunas reconhecidas: <b>nome</b>, <b>telefone</b> (ou celular/whatsapp), <b>benefício</b> (ou valor/renda), <b>idade</b> ou <b>nascimento</b>, <b>espécie</b> (87 e 88 viram BPC), <b>dependentes</b> e <b>pensão</b>.</li><li>A idade usada é a de janeiro de 2027. A marca de "já chamei" fica salva neste aparelho como código embaralhado.</li></ul>
+      <div class="acts"><button class="btn" type="button" id="modelo">Copiar modelo de colunas</button></div>
+    </details>
+    <p id="lstat" class="hint" role="status"></p>
+  </div>
+  <div id="lres" hidden>
+    <div class="sum"><div><span>Clientes lidos</span><b id="sN"></b></div><div><span>Com margem nova</span><b id="sC"></b></div><div><span>Total que pode liberar</span><b id="sT"></b></div></div>
+    <div class="card">
+      <div class="bar"><input type="search" id="busca" placeholder="Buscar nome ou telefone"><label class="chk"><input type="checkbox" id="soMg" checked>Só quem abre margem</label><button class="btn" type="button" id="cpTab">Copiar tabela</button></div>
+      <div class="scroll"><table id="lt" class="stack"></table></div>
+    </div>
+  </div>
+  </section>
+
+  <style>
+  .params{margin-top:18px}
+  .params summary{min-height:44px;display:flex!important;align-items:center}
+  .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px}
+  footer{color:var(--mut);font-size:13px;padding:10px 0 30px}
+  </style>
+  <details class="card params sm" id="pp"><summary>Parâmetros da conta</summary>
+    <p>Já vêm preenchidos. Saiu o número oficial ou a tabela do banco é outra? Troque aqui; fica salvo neste aparelho.</p>
+    <div class="pg" id="pg"></div>
+    <div class="acts"><button class="btn" type="button" id="rstP">Restaurar padrão</button></div>
+  </details>
+  <footer>
+    <details class="sm"><summary>Fontes e regras</summary><p>Proposta de Orçamento 2027 (salário mínimo e INPC projetados); Portaria MPS/MF nº 13/2026 (teto 2026); Leis 14.509/2022 e 14.601/2023 (margem consignável); Lei 15.270/2025 (imposto de renda 2026, isenção até R$ 5.000 e redutor até R$ 7.350). Margem nova = margem depois do reajuste menos a margem de hoje. Estimativa: o valor real é o da margem no extrato e da simulação do banco parceiro.</p></details>
+    <p>Agrociel Soluções Integradas · ferramenta interna de simulação.</p>
+  </footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl=n=>'R$ '+fmt(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* números do mercado */
+const PADRAO={minA:1621,minN:1741,pct:4.93,teto:8893.39,mg:35,mgB:30,prazo:108,taxa:1.85,pMin:0};
+const ROT=[['minA','Salário mínimo 2026'],['minN','Salário mínimo 2027'],['pct','Reajuste acima do mínimo (%)'],['teto','Teto 2027 (R$)'],['mg','Margem do empréstimo (%)'],['mgB','Margem do BPC/LOAS (%)'],['prazo','Prazo (meses)'],['taxa','Taxa da tabela (% a.m.)'],['pMin','Parcela mínima do banco (R$)']];
+const IR={simp:607.2,dep:189.59,is65:1903.98,fx:[[2428.8,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]],zera:5000,reduz:7350,ra:978.62,rb:.133145};
+let P=Object.assign({},PADRAO,store.get('agc-inss-p',{}));
+
+/* "R$ 1.621,00" / "1621.5" -> número */
+function num(v){
+  if(typeof v==='number')return isFinite(v)?v:NaN;
+  let s=String(v??'').replace(/[R$\s ]/g,'');
+  if(!s||/[^0-9.,-]/.test(s))return NaN;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  const n=parseFloat(s);return isFinite(n)?n:NaN;
+}
+
+function imposto(bruto,idade,deps,pens,bpc){
+  if(bpc)return 0;
+  const trib=Math.max(0,bruto-(idade>=65?IR.is65:0));
+  const base=Math.max(0,trib-Math.max(IR.dep*deps+pens,IR.simp));
+  let cheio=0;for(const [lim,al,de] of IR.fx){if(base<=lim){cheio=Math.max(0,base*al-de);break}}
+  const red=trib<=IR.zera?cheio:trib<=IR.reduz?Math.max(0,IR.ra-IR.rb*trib):0;
+  return Math.max(0,cheio-red);
+}
+function reajusta(b,bpc){
+  if(bpc)return[P.minN,'bpc'];
+  if(Math.abs(b-P.minA)<.01)return[P.minN,'minimo'];
+  if(b<P.minA)return[b,'abaixo'];
+  let n=b*(1+P.pct/100),c='indice';
+  if(n<P.minN){n=P.minN;c='piso'}
+  if(P.teto>0&&n>P.teto){c=b>=P.teto?'no-teto':'teto';n=Math.max(b,P.teto)}
+  return[n,c];
+}
+function simula(c){
+  const bpc=!!c.bpc,b=bpc?P.minA:c.b,id=c.idade||0,dp=c.deps||0,pe=c.pens||0;
+  const [novo,caso]=reajusta(b,bpc),mg=(bpc?P.mgB:P.mg)/100;
+  const irA=imposto(b,id,dp,pe,bpc),irD=imposto(novo,id,dp,pe,bpc);
+  const bA=Math.max(0,b-irA-pe),bD=Math.max(0,novo-irD-pe),mA=bA*mg,mD=bD*mg;
+  const nova=caso==='abaixo'?0:Math.max(0,mD-mA);let lib=0;
+  if(nova>.005&&P.prazo>0){const t=P.taxa/100;lib=t>0?nova*(1-Math.pow(1+t,-P.prazo))/t:nova*P.prazo;lib=Math.floor(lib/10)*10}
+  return{bpc,b,novo,caso,pct:b>0?(novo/b-1)*100:0,mg,irA,irD,bA,bD,mA,mD,nova,lib};
+}
+
+/* parâmetros */
+function aviso(){$('avMin').textContent=brl(P.minN);$('avPct').textContent=fmt(P.pct)+'%'}
+$('pg').innerHTML=ROT.map(([k,t])=>`<div><label for="p_${k}">${t}</label><input id="p_${k}" inputmode="decimal"></div>`).join('');
+function fillP(){for(const[k]of ROT)$('p_'+k).value=P[k]?fmt(P[k]).replace(/,00$/,''):(k==='pMin'?'':'0');aviso()}
+fillP();
+$('pg').addEventListener('change',e=>{const k=e.target.id.slice(2),v=num(e.target.value);if(k in P){P[k]=isFinite(v)&&v>=0?v:(k==='pMin'?0:PADRAO[k]);store.set('agc-inss-p',P);fillP();if(!$('res').hidden)calc();if(rows.length)renderList()}});
+$('rstP').onclick=()=>{P=Object.assign({},PADRAO);store.set('agc-inss-p',{});fillP();if(!$('res').hidden)calc();if(rows.length)renderList()};
+
+/* abas */
+function aba(i){[$('t1'),$('t2')].forEach((t,j)=>t.setAttribute('aria-selected',i===j));$('v1').hidden=i!==0;$('v2').hidden=i!==1}
+$('t1').onclick=()=>aba(0);$('t2').onclick=()=>aba(1);
+
+/* mensagem */
+const MSG_P='Oi, {nome}! Tudo bem?\n\nSaiu a previsão do aumento do INSS 2027 e já fiz sua conta: sua margem deve liberar perto de R$ {valor}.\n\nQuer que eu deixe tudo pronto para quando o aumento entrar?';
+$('txt').value=store.get('agc-inss-msg',MSG_P);
+const primeiro=n=>{const p=String(n||'').trim().split(/\s+/)[0]||'';return p?p[0].toUpperCase()+p.slice(1).toLowerCase():''};
+const montar=(nome,lib)=>{const n=primeiro(nome),t=$('txt').value;return(n?t.replace(/\{nome\}/g,n):t.replace(/,?\s*\{nome\}/g,'')).replace(/\{valor\}/g,fmt(lib))};
+const fone=t=>{let d=String(t||'').replace(/\D/g,'');if(d.length>=10&&d.length<=11)d='55'+d;return d.length>=12?d:''};
+const waLink=(t,m)=>{const f=fone(t);return f?'https://wa.me/'+f+'?text='+encodeURIComponent(m):''};
+async function copiar(txt,btn){try{await navigator.clipboard.writeText(txt);if(btn){const s=btn.querySelector('span');if(s){const o=s.textContent;s.textContent='Copiado';setTimeout(()=>s.textContent=o,1500)}else{btn.style.outline='3px solid var(--y)';btn.title='Copiado';setTimeout(()=>btn.style.outline='',1500)}}}catch(e){if(btn)btn.title='Não foi possível copiar aqui'}}
+
+/* um cliente */
+let ult=null;
+function calc(){
+  const bpc=$('tipo').value==='b',b=num($('ben').value);
+  if(!bpc&&!(b>0)){$('ben').focus();$('ben').setAttribute('aria-invalid','true');return}
+  $('ben').removeAttribute('aria-invalid');
+  const r=simula({bpc,b,idade:parseInt($('idade').value)||0,deps:parseInt($('deps').value)||0,pens:num($('pens').value)||0});ult=r;
+  $('vazio').hidden=true;$('res').hidden=false;
+  $('kNova').textContent=brl(r.nova);$('kLib').textContent=brl(r.lib);$('kLibSub').textContent=`${P.prazo} meses a ${fmt(P.taxa)}% a.m.`;
+  $('kBen').textContent=brl(r.novo);$('kPct').textContent=fmt(r.pct)+'%';
+  const n=[];
+  if(r.caso==='abaixo')n.push(['bad','Benefício abaixo do mínimo de hoje (cota de pensão ou auxílio-acidente): tem regra própria e a conta não é feita.']);
+  if(r.caso==='teto')n.push(['','O reajuste bateu no teto de '+brl(P.teto)+': o cliente recebe menos que o percentual cheio.']);
+  if(r.caso==='no-teto')n.push(['','Cliente já está no teto: o reajuste não muda o benefício.']);
+  if(r.caso==='piso')n.push(['','O percentual deixaria abaixo do mínimo novo, então o benefício sobe para '+brl(P.minN)+'.']);
+  if(r.caso!=='abaixo'&&r.nova<=.005)n.push(['bad','O reajuste não abre margem nova para este cliente.']);
+  if(P.pMin>0&&r.nova>.005&&r.nova<P.pMin)n.push(['bad','A margem nova ('+brl(r.nova)+') não chega na parcela mínima do banco ('+brl(P.pMin)+').']);
+  if(r.irD>r.irA+.005)n.push(['','O imposto de renda sobe com o reajuste e come parte da margem nova.']);
+  $('notas').innerHTML=n.map(([c,t])=>`<p class="note ${c}">${esc(t)}</p>`).join('');
+  const L=[['Benefício bruto',r.b,r.novo],['Imposto de renda',r.irA,r.irD]];
+  const pe=num($('pens').value)||0;if(pe>0)L.push(['Pensão alimentícia',pe,pe]);
+  L.push(['Base da margem',r.bA,r.bD],['Margem de '+fmt(r.mg*100).replace(',00','')+'%',r.mA,r.mD]);
+  $('tab').innerHTML='<thead><tr><th>Linha</th><th>2026</th><th>2027</th></tr></thead><tbody>'+L.map(([a,x,y],i)=>`<tr${i===L.length-1?' style="font-weight:800"':''}><td>${a}</td><td>${fmt(x)}</td><td>${fmt(y)}</td></tr>`).join('')+'</tbody>';
+  msg1();
+}
+function msg1(){if(!ult)return;const m=montar($('nome').value,ult.lib),l=waLink($('tel').value,m);$('wa1').hidden=!l||ult.lib<=0;if(l)$('wa1').href=l}
+$('f1').addEventListener('submit',e=>{e.preventDefault();calc()});
+$('tipo').addEventListener('change',()=>{const bpc=$('tipo').value==='b';$('ben').disabled=bpc;if(bpc)$('ben').value=fmt(P.minA)});
+$('limpa').addEventListener('click',()=>setTimeout(()=>{$('res').hidden=true;$('vazio').hidden=false;$('ben').disabled=false;ult=null}));
+$('txt').addEventListener('input',()=>{store.set('agc-inss-msg',$('txt').value);msg1()});
+['nome','tel'].forEach(i=>$(i).addEventListener('input',msg1));
+$('cp1').onclick=e=>ult&&copiar(montar($('nome').value,ult.lib),e.currentTarget);
+$('rstMsg').onclick=()=>{$('txt').value=MSG_P;store.set('agc-inss-msg',MSG_P);msg1()};
+
+/* lista */
+let rows=[];
+const hash=s=>{let h=5381;for(const c of String(s))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+let feitos=new Set(store.get('agc-inss-feitos',[]));
+const limpa=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const COL={nome:/^(nome|cliente|segurado|beneficiario)/,tel:/(tel|cel|whats|fone|contato)/,ben:/(benef|valor|renda|salario|bruto|mr)/,idade:/^idade/,nasc:/nasc/,esp:/(especie|tipo)/,deps:/depend/,pens:/pens(ao|\.)? ?ali|alimen/};
+function idadeEm(v){
+  let d=null;
+  if(typeof v==='number'&&v>1000){const u=new Date(Math.round((v-25569)*864e5));d=new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate())}
+  else{const m=String(v||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=y>30?1900:2000;d=new Date(y,m[2]-1,+m[1])}}
+  if(!d||isNaN(d))return 0;let a=2027-d.getFullYear();if(d.getMonth()>0||d.getDate()>1)a--;return a;
+}
+function lerLinhas(m){
+  let hi=m.findIndex(r=>r.some(c=>COL.ben.test(limpa(c))));if(hi<0)return{erro:'Não achei a coluna de benefício (ex.: "benefício" ou "valor").'};
+  const h=m[hi].map(limpa),ix={};
+  for(const k in COL)ix[k]=h.findIndex((c,i)=>COL[k].test(c)&&!Object.values(ix).includes(i));
+  const out=[];let ign=0;
+  for(const r of m.slice(hi+1)){
+    if(!r||r.every(c=>String(c??'').trim()===''))continue;
+    const esp=ix.esp>-1?String(r[ix.esp]??''):'',bpc=/\b8[78]\b/.test(esp)||/bpc|loas/i.test(esp);
+    const b=num(r[ix.ben]);if(!bpc&&!(b>0)){ign++;continue}
+    let idade=ix.idade>-1?parseInt(r[ix.idade])||0:0;if(!idade&&ix.nasc>-1)idade=idadeEm(r[ix.nasc]);
+    const c={nome:ix.nome>-1?String(r[ix.nome]??'').trim():'',tel:ix.tel>-1?String(r[ix.tel]??''):'',bpc,b,idade,deps:ix.deps>-1?parseInt(r[ix.deps])||0:0,pens:ix.pens>-1?num(r[ix.pens])||0:0};
+    out.push(c);
+  }
+  return{out,ign};
+}
+function carregaXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,er)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>er(new Error('Não consegui carregar o leitor de Excel. Tente salvar como CSV.'));document.head.appendChild(s)})}
+function csv(t){const sep=(t.split('\n')[0].match(/;/g)||[]).length>=(t.split('\n')[0].match(/,/g)||[]).length?';':',';return t.split(/\r?\n/).map(l=>{const o=[];let c='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o})}
+async function abre(f){
+  if(!f)return;$('lstat').textContent='Lendo '+f.name+'…';
+  try{
+    let m;
+    if(/\.(xlsx|xls)$/i.test(f.name)){await carregaXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});m=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+    else m=csv(await f.text());
+    const r=lerLinhas(m);if(r.erro){$('lstat').textContent=r.erro;return}
+    rows=r.out.map(c=>Object.assign(c,{r:simula(c),k:hash(fone(c.tel)||c.nome+c.b)}));
+    $('lstat').textContent=`${f.name}: ${rows.length} clientes lidos`+(r.ign?`, ${r.ign} linhas sem benefício ignoradas.`:'.');
+    renderList();
+  }catch(e){$('lstat').textContent=e.message||'Não consegui ler o arquivo.'}
+}
+function renderList(){
+  rows.forEach(c=>c.r=simula(c));
+  const q=limpa($('busca').value),so=$('soMg').checked;
+  const vis=rows.filter(c=>(!so||c.r.lib>0)&&(!q||limpa(c.nome).includes(q)||String(c.tel).replace(/\D/g,'').includes(q.replace(/\D/g,'')||'#'))).sort((a,b)=>b.r.lib-a.r.lib);
+  const com=rows.filter(c=>c.r.lib>0);
+  $('sN').textContent=rows.length;$('sC').textContent=com.length;$('sT').textContent=brl(com.reduce((s,c)=>s+c.r.lib,0));
+  $('lt').innerHTML='<thead><tr><th>Cliente</th><th>Benefício</th><th>Margem nova</th><th>Libera</th><th>Ações</th></tr></thead><tbody>'+
+   (vis.length?vis.map((c,i)=>{const fe=feitos.has(c.k),w=c.r.lib>0?waLink(c.tel,montar(c.nome,c.r.lib)):'',baixo=P.pMin>0&&c.r.nova>0&&c.r.nova<P.pMin;
+    return`<tr class="${fe?'done':''}"><td><b>${esc(c.nome||'Sem nome')}</b>${c.bpc?' <span class="tag">BPC</span>':''}${baixo?' <span class="tag">abaixo da parcela mín.</span>':''}<div class="hint">${esc(c.tel)}${c.idade?' · '+c.idade+' anos':''}</div></td><td>${fmt(c.r.b)}</td><td>${fmt(c.r.nova)}</td><td><b>${fmt(c.r.lib)}</b></td><td>${w?`<a class="btn ic" href="${esc(w)}" target="_blank" rel="noopener" title="Abrir no WhatsApp" aria-label="Abrir no WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg></a> `:''}${c.r.lib>0?`<button class="btn ic" data-cp="${rows.indexOf(c)}" title="Copiar mensagem" aria-label="Copiar mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button> `:''}<button class="btn ic" data-fe="${rows.indexOf(c)}" title="${fe?'Desmarcar':'Marcar como já chamei'}" aria-label="${fe?'Desmarcar':'Marcar como já chamei'}" aria-pressed="${fe}"${fe?' style="background:var(--g);color:#fff;border-color:var(--g)"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg></button></td></tr>`}).join('')
+   :'<tr><td colspan="5" class="hint" style="text-align:center">Nenhum cliente com esse filtro.</td></tr>')+'</tbody>';
+  $('lres').hidden=false;
+}
+$('lt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cp){const c=rows[+b.dataset.cp];copiar(montar(c.nome,c.r.lib),b)}
+  if(b.dataset.fe){const c=rows[+b.dataset.fe];feitos.has(c.k)?feitos.delete(c.k):feitos.add(c.k);store.set('agc-inss-feitos',[...feitos]);renderList()}});
+$('arq').addEventListener('change',e=>abre(e.target.files[0]));
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>abre(e.dataTransfer.files[0]));
+$('busca').addEventListener('input',renderList);$('soMg').addEventListener('change',renderList);
+$('cpTab').onclick=e=>copiar(['Nome\tTelefone\tBenefício\tMargem nova\tLibera',...rows.filter(c=>c.r.lib>0).sort((a,b)=>b.r.lib-a.r.lib).map(c=>[c.nome,c.tel,fmt(c.r.b),fmt(c.r.nova),fmt(c.r.lib)].join('\t'))].join('\n'),e.currentTarget);
+$('modelo').onclick=e=>copiar('nome\ttelefone\tbenefício\tnascimento\tespécie\tdependentes\tpensão alimentícia',e.currentTarget);
+}
+</script>
+</body>
+</html>
